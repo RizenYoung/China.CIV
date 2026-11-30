@@ -5,6 +5,7 @@ import {localized,currentLocale} from '../i18n.js';
 
 const corners = Array.from({length:6},(_,i)=>[Math.cos((i*60-90)*Math.PI/180),Math.sin((i*60-90)*Math.PI/180)]);
 const GOLD='#ecd08e';
+const MARITIME='#ffdd96';
 export const transportInk={roads:'#f28b56',rail:'#a0ece4'};
 function hex(ctx,x,y,r) {
   ctx.beginPath(); corners.forEach(([dx,dy],i)=>ctx[i?'lineTo':'moveTo'](x+dx*r,y+dy*r)); ctx.closePath();
@@ -17,6 +18,15 @@ function line(ctx,coords) {
 export class MapRenderer {
   constructor(canvas,world,hexGrid,camera,data) {
     Object.assign(this,{canvas,world,hexGrid,camera,data});
+    this.maritime=(data.maritime?.points||[]).map(item=>{
+      const decimal=([degree,minute])=>degree+minute/60;
+      const p=world.projection.projectToMapKm(decimal(item.lon),decimal(item.lat));
+      const label=item.group?'南沙群岛':item.name;
+      const traditional=item.group?'南沙群島':item.zh_hant;
+      return {...item,x:p.x_map,y:p.y_map,label,
+        label_i18n:{'zh-Hans':label,'zh-Hant-CN':traditional,'zh-Hant-TW':traditional,en:item.group?'Nansha Qundao':item.en}};
+    });
+    this.maritimeHits=[];
     const evidence=data.world.territorial_features?.geometry_evidence;
     this.territorialGeometryAvailable=evidence?.scope==='local_visualization_only' && evidence.redistribution===false;
     if(this.territorialGeometryAvailable){
@@ -42,6 +52,7 @@ export class MapRenderer {
       this.transportPaths[kind]=path;
     }
     Object.assign(this.layers,{official:true,dashes:true,markers:true});
+    this.layers.maritime=this.maritime.length>0;
     this.land=[];this.edges={country:new Path2D(),province:new Path2D(),city:new Path2D(),coast:new Path2D()};
     const w=data.world, g=hexGrid, r=g.radius;
     for(let i=0;i<g.totalCells;i++) {
@@ -360,7 +371,34 @@ export class MapRenderer {
       }
     }
     drawBanners(ctx,this.banners);
+    this.drawMaritime(ctx);
     this.app?.api?.drawOverlays(ctx);
+  }
+  drawMaritime(ctx){
+    this.maritimeHits=[];
+    if(!this.layers.maritime)return;
+    const c=this.camera,detail=c.scale>=c.fitScale*2.3;
+    const occupied=[...this.reserved,...this.banners];
+    ctx.save();ctx.font='600 11px sans-serif';ctx.textBaseline='middle';
+    for(const marker of this.maritime){
+      if(!marker.overview&&!detail)continue;
+      const [x,y]=c.toScreen(marker.x,marker.y);
+      if(x<3||x>c.w-3||y<3||y>c.h-3)continue;
+      this.maritimeHits.push({x,y,item:marker,key:'maritime'});
+      const size=marker.overview?4:2.5;
+      ctx.beginPath();
+      ctx.moveTo(x,y-size);ctx.lineTo(x+size,y);ctx.lineTo(x,y+size);ctx.lineTo(x-size,y);ctx.closePath();
+      ctx.fillStyle=marker.baseline?'#18333b':MARITIME;ctx.fill();
+      ctx.strokeStyle=marker.baseline?MARITIME:'#18333b';ctx.lineWidth=1;ctx.stroke();
+      const label=localized(marker,'label'),w=ctx.measureText(label).width+4;
+      const candidates=[{x:x+8,y:y-7,w,h:14},{x:x-8-w,y:y-7,w,h:14}];
+      const box=candidates.find(b=>b.x>=0&&b.x+b.w<=c.w&&!occupied.some(r=>overlaps(b,r)));
+      if(!box)continue;
+      ctx.fillStyle='#1c3941';ctx.fillRect(box.x,box.y,box.w,box.h);
+      ctx.fillStyle=MARITIME;ctx.textAlign='left';ctx.fillText(label,box.x+2,y);
+      occupied.push(box);
+    }
+    ctx.restore();
   }
   render() {
     if(this.staticDirty)this.drawStatic();

@@ -58,6 +58,11 @@ export class Minimap {
         ctx.stroke();
       }
     }
+    if (this.app.renderer.layers.maritime) {
+      ctx.fillStyle='#ffdd96';
+      for(const marker of this.app.renderer.maritime.filter(item=>item.overview))
+        ctx.fillRect(marker.x*sx-1,marker.y*sy-1,3,3);
+    }
     if (this.app.renderer.territorialGeometryAvailable) {
       ctx.strokeStyle='#ecd08e';ctx.lineWidth=1;
       if(this.app.renderer.layers.dashes)for(const segment of features.dash_lines){

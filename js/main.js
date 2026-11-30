@@ -31,6 +31,8 @@ export class ChinaCivApp {
     this.provinces=new Map(this.data.provinces.map(p=>[p.code,p]));
     this.camera=new Camera(w.width,w.height);
     this.renderer=new MapRenderer(this.canvas,this.world,this.hexGrid,this.camera,this.data);
+    for(const marker of this.renderer.maritime)
+      this.camera.worldH=Math.max(this.camera.worldH,marker.y);
     this.renderer.app=this;
     this.lenses=new Lenses(this);this.cityPanel=new CityPanel(this);this.explorer=new Explorer(this);
     this.provincePanel=new ProvincePanel(this);this.yieldReport=new YieldReport(this);this.advisors=new Advisors(this);
@@ -184,6 +186,7 @@ export class ChinaCivApp {
       ['resources','layer_resources',this.data.resources?.items],['ports','layer_ports',this.data.infrastructure?.ports],
       ['airports','layer_airports',this.data.infrastructure?.airports],['wonders','layer_wonders',this.data.wonders?.wonders],
       ['roads','layer_roads',this.renderer.transport.roads],['rail','layer_rail',this.renderer.transport.rail],
+      ...(this.renderer.maritime.length?[['maritime','layer_public_maritime',this.renderer.maritime]]:[]),
       ['trade',this.data.trade?.flows?.length?'trade_od':'layer_trade',this.data.trade?.flows?.length?this.data.trade.flows:this.data.trade?.routes],
       ['official','official_outlines',this.data.world.territorial_features?.province_outlines],
       ['dashes','official_dashes',this.data.world.territorial_features?.dash_lines],
@@ -237,6 +240,12 @@ export class ChinaCivApp {
   openCity(city){
     this.tool(null);this.provincePanel.hide();this.cityPanel.show(city);this.focusCity(city);
   }
+  focusMaritime(marker){
+    this.tool(null);this.closeCity();
+    this.renderer.layers.maritime=true;this.renderLayerList();this.minimap.rebuild();
+    this.camera.flyTo(marker.x,marker.y,Math.max(this.camera.fitScale*3,this.camera.scale),380);
+    this.setHighlight({x:marker.x,y:marker.y});this.draw(true);
+  }
   setupControls(){
     $('turn-year').textContent=this.data.nation.year;
     for(const id of ['lenses','layers','explorer','advisors'])$('btn-'+id).onclick=()=>this.tool(id);
@@ -245,7 +254,7 @@ export class ChinaCivApp {
     $('btn-info').onclick=()=>this.pedia.show();
     this.renderLayerList();
     for(const [id,factor] of [['zoom-in',1.4],['zoom-out',1/1.4]])$(id).onclick=()=>{this.camera.zoomBy(this.camera.w/2,this.camera.h/2,factor);this.draw();};
-    $('home').onclick=()=>{this.closeCity();this.fit();};
+    $('home').onclick=()=>{this.closeCity();this.setHighlight(null);this.fit();};
     $('btn-share').onclick=()=>{const show=$('share-popover').hidden;this.closePopovers();$('share-popover').hidden=!show;};
     $('share-url').onclick=async()=>{
       const url=new URL(location.href),c=this.camera,r=this.renderer;for(const k of ['city','province','lens','mx','my','zoom','range'])url.searchParams.delete(k);
@@ -280,7 +289,11 @@ export class ChinaCivApp {
     const rect=this.canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
     const [mx,my]=this.camera.toWorld(x,y),cell=this.hexGrid.cellAt(mx,my);
     const banner=this.renderer.banners.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);
-    const site=this.renderer.siteHits.findLast(p=>Math.hypot(p.x-x,p.y-y)<=8)||this.renderer.territoryAt(mx,my);
+    const maritime=this.renderer.maritimeHits.reduce((hit,p)=>{
+      const distance=Math.hypot(p.x-x,p.y-y);
+      return distance<(hit?.distance??9)?{...p,distance}:hit;
+    },null);
+    const site=maritime||this.renderer.siteHits.findLast(p=>Math.hypot(p.x-x,p.y-y)<=8)||this.renderer.territoryAt(mx,my);
     const city=banner?.city||this.data.cities.find(c=>c.cell===cell);
     return {x,y,cell,mx,my,city,site};
   }
@@ -295,7 +308,7 @@ export class ChinaCivApp {
         if(drag.moved||Math.hypot(dx,dy)>3){drag.moved=true;c.panBy(dx,dy);drag.x=e.clientX;drag.y=e.clientY;this.draw(true);}
         return;
       }
-      const p=this.pick(e);r.hoveredCell=p.cell;r.hoverCity=p.city;
+      const p=this.pick(e);r.hoveredCell=p.site?.key==='maritime'?-1:p.cell;r.hoverCity=p.city;
       if(p.cell>=0||p.site||p.city){this.tooltip.show(p.city?.cell??p.cell,e.clientX,e.clientY,p.site,p.city);
         if(!dataLoader.isDevMode){
           const ll=this.world.projection.unprojectMapKm(p.mx,p.my);$('status-position').textContent=ll.lon.toFixed(2)+'° E　'+ll.lat.toFixed(2)+'° N';
@@ -306,6 +319,7 @@ export class ChinaCivApp {
     el.onpointerup=e=>{
       if(!drag)return;const click=!drag.moved;drag=null;
       if(click){const p=this.pick(e),pref=this.data.world.prefectures[this.data.world.prefecture[p.cell]];
+        if(p.site?.key==='maritime'){this.tooltip.show(p.cell,e.clientX,e.clientY,p.site);return;}
         const city=p.city||this.cities.get(pref?.code);if(city)this.openCity(city);}
     };
     el.onpointercancel=()=>{drag=null;clear();};

@@ -10,10 +10,10 @@ airports, power plants, and World Heritage sites. The advisors panel lists
 historical earthquakes.
 
 **The public site opens on a nationwide map of China with 34 provincial-level
-units and 427 selected cities and towns.** Its Natural Earth China worldview
-includes Taiwan, Hong Kong, Macao, Hainan, and the South China Sea islands in
-that source. The map displays its source and approval status. GDP, age
-profiles, and other missing measures are left blank. [Coverage and sources](DATA_SOURCES.md)
+units and 427 selected cities and towns.** It uses the Natural Earth China
+worldview. Search the published points for Diaoyu Dao and selected affiliated
+islands, Huangyan Dao, and Nansha Qundao. GDP, age profiles, and other missing
+measures are left blank. [Coverage and sources](DATA_SOURCES.md)
 
 [Open the map](https://rizenyoung.github.io/China.CIV/)
 

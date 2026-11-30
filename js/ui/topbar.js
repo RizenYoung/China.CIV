@@ -25,7 +25,7 @@ export class TopBar {
     [...this.select.options].forEach((option, index) => { option.textContent = t(optionKeys[index]); });
     this.select.setAttribute('aria-label', t('lang_label'));
     document.querySelector('#lang-label').textContent = t('lang_label');
-    this.input.placeholder = t('search_placeholder');
+    this.input.placeholder = t(this.app.renderer.maritime.length?'public_search_placeholder':'search_placeholder');
     this.box.replaceChildren();
     for (const yieldDef of this.app.data.nation.yields) {
       const label = yieldLabel(yieldDef);
@@ -48,13 +48,25 @@ export class TopBar {
       localized(city), localized(city, 'full'),
       localized(this.app.provinces.get(city.province_code))
     ].some(value => value?.toLowerCase().includes(query))).slice(0, 12);
-    for (const city of hits) {
+    const markers = this.app.renderer.maritime.filter(marker =>
+      [marker.name, marker.en, marker.zh_hant, marker.label, localized(marker,'label')]
+        .some(value=>value?.toLowerCase().includes(query))).slice(0, 12);
+    for (const marker of markers) {
+      const button = document.createElement('button');
+      button.className = 'sr-item';
+      button.textContent = marker.group
+        ? `${localized(marker,'label')} · ${this.app.locale==='en'?marker.en:marker.name}`
+        : localized(marker,'label');
+      button.onclick = () => { this.app.focusMaritime(marker); this.input.value = ''; this.results.hidden = true; this.input.blur(); };
+      this.results.append(button);
+    }
+    for (const city of hits.slice(0,12-markers.length)) {
       const button = document.createElement('button');
       button.className = 'sr-item';
       button.textContent = `${localized(city)}　·　${localized(this.app.provinces.get(city.province_code)) || city.province}`;
       button.onclick = () => { this.app.openCity(city); this.input.value = ''; this.results.hidden = true; this.input.blur(); };
       this.results.append(button);
     }
-    if (!hits.length) this.results.textContent = t('search_none');
+    if (!hits.length&&!markers.length) this.results.textContent = t('search_none');
   }
 }

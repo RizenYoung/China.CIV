@@ -60,12 +60,12 @@ export class DataLoader {
   }
 
   async loadAtlas() {
-    const [atlas, wonders] = await Promise.all(['atlas', 'wonders'].map(async name => {
+    const [atlas, wonders, maritime] = await Promise.all(['atlas', 'wonders', 'maritime'].map(async name => {
       const response = await fetch(`./atlas/${name}.json`);
       if (!response.ok) throw new Error(`Atlas file ${name}: HTTP ${response.status}`);
       return response.json();
     }));
-    this.data = { ...atlas, wonders, citizens: null, districts: null, trade: null };
+    this.data = { ...atlas, wonders, maritime, citizens: null, districts: null, trade: null };
     return this.data;
   }
 

@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "diaoyu": {
+      "url": "https://www.diaoyudao.org.cn/node_7217571.htm",
+      "issuer": "State Oceanic Administration",
+      "date": "2012-09-15",
+      "sha256": "6e5b6505688ff41c9c1a141b20b8dfff03a957f64a1e82c3fa43d94112bae86c",
+      "evidence": "Official standard-name table, published latitude and longitude in degrees and minutes."
+    },
+    "huangyan": {
+      "url": "https://www.un.org/Depts/los/LEGISLATIONANDTREATIES/PDFFILES/DEPOSIT/ChnMzn165StatementCH.pdf",
+      "issuer": "Government of the People's Republic of China",
+      "date": "2024-11-10",
+      "sha256": "766554d74f0210512c470a16934cca373f5fc56dc50d4144cb271d3adfc0bcdf",
+      "evidence": "UN deposit M.Z.N.165, published row Huangyan Dao 1."
+    },
+    "nansha": {
+      "url": "https://www.mca.gov.cn/n152/n165/c1662004999980002326/content.html",
+      "table": "https://www.mca.gov.cn/n152/n165/c1662004999980002326/part/20006.jpg",
+      "issuer": "Ministry of Natural Resources and Ministry of Civil Affairs",
+      "date": "2024-11-10",
+      "sha256": "7f6e1526d8c5b7f9d06cab744ae5a69aee81fd64debd9e4d1365e5cff2100e35",
+      "evidence": "Official standard-name table, rows 2–6."
+    }
+  },
+  "points": [
+    {"source":"diaoyu","name":"钓鱼岛","zh_hant":"釣魚島","en":"Diaoyu Dao","lat":[25,44.6],"lon":[123,28.4],"overview":true},
+    {"source":"diaoyu","name":"黄尾屿","zh_hant":"黃尾嶼","en":"Huangwei Yu","lat":[25,55.4],"lon":[123,40.9]},
+    {"source":"diaoyu","name":"赤尾屿","zh_hant":"赤尾嶼","en":"Chiwei Yu","lat":[25,55.3],"lon":[124,33.5]},
+    {"source":"diaoyu","name":"北小岛","zh_hant":"北小島","en":"Beixiao Dao","lat":[25,43.8],"lon":[123,32.5]},
+    {"source":"diaoyu","name":"南小岛","zh_hant":"南小島","en":"Nanxiao Dao","lat":[25,43.4],"lon":[123,33]},
+    {"source":"diaoyu","name":"北屿","zh_hant":"北嶼","en":"Bei Yu","lat":[25,46.9],"lon":[123,32.6]},
+    {"source":"diaoyu","name":"南屿","zh_hant":"南嶼","en":"Nan Yu","lat":[25,45.3],"lon":[123,34]},
+    {"source":"diaoyu","name":"飞屿","zh_hant":"飛嶼","en":"Fei Yu","lat":[25,44.1],"lon":[123,30.4]},
+    {"source":"huangyan","name":"黄岩岛","zh_hant":"黃岩島","en":"Huangyan Dao","lat":[15,8.1],"lon":[117,50.9],"overview":true,"baseline":true},
+    {"source":"nansha","name":"西月北岛","zh_hant":"西月北島","en":"Xiyue Beidao","lat":[11,5.1],"lon":[115,1.6],"row":2,"overview":true,"group":true},
+    {"source":"nansha","name":"火艾沙岛","zh_hant":"火艾沙島","en":"Huǒ’ài Shādǎo","lat":[10,53.5],"lon":[114,55.7],"row":3},
+    {"source":"nansha","name":"鱼鳞沙岛","zh_hant":"魚鱗沙島","en":"Yulin Shadao","lat":[9,47.9],"lon":[116,26.2],"row":4},
+    {"source":"nansha","name":"信义沙岛","zh_hant":"信義沙島","en":"Xinyi Shadao","lat":[9,19.6],"lon":[115,57.3],"row":5},
+    {"source":"nansha","name":"司令沙岛","zh_hant":"司令沙島","en":"Siling Shadao","lat":[8,21.5],"lon":[115,14.3],"row":6}
+  ]
+}

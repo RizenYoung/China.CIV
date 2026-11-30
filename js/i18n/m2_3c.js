@@ -1,4 +1,9 @@
 export const M2_3C_MESSAGES = Object.freeze({
+  layer_public_maritime: { 'zh-Hans':'岛礁公告点位', 'zh-Hant-CN':'島礁公告點位', 'zh-Hant-TW':'島礁公告點位', en:'Maritime source points' },
+  public_search_placeholder: { 'zh-Hans':'搜索城市、岛礁…', 'zh-Hant-CN':'搜尋城市、島礁…', 'zh-Hant-TW':'搜尋城市、島礁…', en:'Find a city or island…' },
+  public_maritime_toponym: { 'zh-Hans':'公告标准地名点', 'zh-Hant-CN':'公告標準地名點', 'zh-Hant-TW':'公告標準地名點', en:'Official toponym point' },
+  public_maritime_baseline: { 'zh-Hans':'领海基点（黄岩岛1）', 'zh-Hant-CN':'領海基點（黃岩島1）', 'zh-Hant-TW':'領海基點（黃岩島1）', en:'Declared baseline point (Huangyan Dao 1)' },
+  public_maritime_group: { 'zh-Hans':'群岛显示锚点 · 公告地名点', 'zh-Hant-CN':'群島顯示錨點 · 公告地名點', 'zh-Hant-TW':'群島顯示錨點 · 公告地名點', en:'Group display anchor · official toponym point' },
   atlas_public: { 'zh-Hans':'中国全国图 · Natural Earth 中国视角', 'zh-Hant-CN':'中國全國圖 · Natural Earth 中國視角', 'zh-Hant-TW':'中國全國圖 · Natural Earth 中國視角', en:'China atlas · Natural Earth China worldview' },
   atlas_public_short: { 'zh-Hans':'公开全国图', 'zh-Hant-CN':'公開全國圖', 'zh-Hant-TW':'公開全國圖', en:'Public China atlas' },
   atlas_public_boundary: { 'zh-Hans':'Natural Earth 中国视角 · 非官方审图版', 'zh-Hant-CN':'Natural Earth 中國視角 · 非官方審圖版', 'zh-Hant-TW':'Natural Earth 中國視角 · 非官方審圖版', en:'Natural Earth China view · without official map approval' },

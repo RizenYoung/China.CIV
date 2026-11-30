@@ -27,8 +27,12 @@ export class Tooltip {
       t('source_details')+'　'+details
     ]:[];
     const water=['','tooltip_deep','tooltip_coast','tooltip_lake'][w.water[cell]];
-    const parts=[(l?.admin_level==='province'?localized(provinceUnit):'')||localized(city,'full')||pname||(water?t(water):'')];
-    if(site){
+    const marker=site?.key==='maritime'?site.item:null;
+    const parts=marker?[localized(marker,'label'),t(marker.baseline?'public_maritime_baseline':
+      marker.group?'public_maritime_group':'public_maritime_toponym'),
+      marker.group&&(this.app.locale==='en'?marker.en:marker.name),t('no_data')]:[
+      (l?.admin_level==='province'?localized(provinceUnit):'')||localized(city,'full')||pname||(water?t(water):'')];
+    if(site&&!marker){
       parts.push(localized(site.item),localized(site.item,'description'));
       if(site.key==='territory')parts.push(t('territory_local'));
       if(site.key==='resources'){
@@ -36,7 +40,7 @@ export class Tooltip {
         parts.push(localized(type),metric(site.item.value,type));
       }
     }
-    parts.push(...(l?lensLines:[water?'':localized(w.tables.cover[w.cover[cell]])]),
+    if(!marker) parts.push(...(l?lensLines:[water?'':localized(w.tables.cover[w.cover[cell]])]),
       t('tooltip_elevation')+'　'+metric(w.elev[cell],{unit:t('tooltip_metre'),format:'int'}));
     this.el.textContent=parts.filter(Boolean).join('\n');this.el.hidden=false;
     this.el.style.left=Math.max(4,Math.min(x+16,innerWidth-this.el.offsetWidth-8))+'px';
