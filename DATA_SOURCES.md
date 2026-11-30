@@ -17,7 +17,11 @@ ten-dash line is absent. [National map edition](https://www.naturalearthdata.com
 
 [点位数据](atlas/maritime.json)保留公告原印的度、分。浏览器按「度＋分÷60」转为十进制度，再用底图的球面 Albers 投影。全国图和缩略图显示钓鱼岛、黄岩岛与南沙群岛的三个代表标记。放大或搜索可查看更多公告点。黄岩岛使用 2024 年交存声明的「黄岩岛1」领海基点。南沙群岛使用 2024 年公告表第 2 行「西月北岛」作为显示锚点，并收录表中第 3 至 6 行。钓鱼岛及七个附属地名点使用国家海洋局 2012 年 9 月 15 日公布的位置。岛礁统计留空，点位叠加层不改变格网、陆地与行政区归属。 [钓鱼岛标准地名和地理坐标](https://www.diaoyudao.org.cn/node_7217571.htm) · [黄岩岛联合国中文交存文本 M.Z.N.165](https://www.un.org/Depts/los/LEGISLATIONANDTREATIES/PDFFILES/DEPOSIT/ChnMzn165StatementCH.pdf) · [南海岛礁标准名称](https://www.mca.gov.cn/n152/n165/c1662004999980002326/content.html)
 
-The [point file](atlas/maritime.json) preserves the published degrees and decimal minutes. The app converts them to decimal degrees and uses the atlas Albers projection. The overview and minimap show three representative marks, with more points available through search and zoom. Huangyan Dao uses declared baseline point Huangyan Dao 1. For Nansha Qundao, row 2 of the 2024 announcement, Xiyue Beidao, serves as a named display anchor. Rows 3–6 show other source points. Diaoyu Dao and seven affiliated features use the State Oceanic Administration's September 15, 2012 toponym coordinates. The overlay contains point facts, leaves island statistics blank, and preserves the underlying grid and ownership. [Diaoyu toponym coordinates](https://www.diaoyudao.org.cn/node_7217571.htm) · [Huangyan UN deposit](https://www.un.org/Depts/los/LEGISLATIONANDTREATIES/PDFFILES/DEPOSIT/ChnMzn165StatementCH.pdf) · [South China Sea announcement table](https://www.mca.gov.cn/n152/n165/c1662004999980002326/part/20006.jpg)
+The [point file](atlas/maritime.json) preserves the published degrees and decimal minutes. The app converts them to decimal degrees and uses the atlas Albers projection. The overview and minimap show three representative marks, with more points available through search and zoom. Huangyan Dao uses declared baseline point Huangyan Dao 1. For Nansha Qundao, row 2 of the 2024 announcement, Xiyue Beidao, serves as a named display anchor. Rows 3–6 show other source points. Diaoyu Dao and seven affiliated features use the State Oceanic Administration's September 15, 2012 toponym coordinates. The overlay leaves island statistics blank and preserves the underlying grid and ownership. [Diaoyu toponym coordinates](https://www.diaoyudao.org.cn/node_7217571.htm) · [Huangyan UN deposit](https://www.un.org/Depts/los/LEGISLATIONANDTREATIES/PDFFILES/DEPOSIT/ChnMzn165StatementCH.pdf) · [South China Sea announcement table](https://www.mca.gov.cn/n152/n165/c1662004999980002326/part/20006.jpg)
+
+放大后可看到黄尾屿的物理陆地轮廓。该轮廓来自含有黄尾屿公告点的唯一 Natural Earth 1:10m 陆地多边形，保持原比例尺，叠加后不改变底图归属。其他公告点保持点符号。 [公开陆地源](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/)
+
+Zooming in reveals the physical land outline for Huangwei Yu. It uses the single Natural Earth 1:10m land polygon containing the official Huangwei Yu point. The outline retains the source scale and leaves ownership unchanged. Other announced points use point symbols. [Natural Earth land](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/)
 
 ## 数据与许可 · Data and licenses
 
@@ -27,13 +31,44 @@ The [point file](atlas/maritime.json) preserves the published degrees and decima
 - **World Resources Institute and partners**, Global Power Plant Database v1.3.0, CC BY 4.0. The atlas selects geolocated plants of at least 500 MW across six fuel types. Figures give reported nameplate capacity for the historical inventory. [WRI](https://github.com/wri/global-power-plant-database) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **UNESCO World Heritage Centre**, WHC001, CC BY-SA 4.0. The adapted records in [atlas/wonders.json](atlas/wonders.json) contain names, inscription years and representative points projected and filtered to the atlas extent. They are distributed under CC BY-SA 4.0. [WHC001](https://data.unesco.org/explore/dataset/whc001/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - **U.S. Geological Survey and contributing ComCat networks**, historical seismic catalog, with U.S. public-domain USGS content. The atlas includes magnitude 6+ earthquakes dated 1970–2020 in the catalog request extent and covered by the atlas outline. Individual source records are linked. [USGS catalog](https://earthquake.usgs.gov/data/comcat/) · [USGS copyright terms](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)
+- **Dirk Nikolaus Karger and co-authors**, CHELSA v2.1 1981–2010 normals (BIO1 and BIO12), CC0 1.0. Valid 30 arc-second pixels are sampled every 3 km across the public atlas hex, then averaged. Province previews average observed land hexes at equal weight. The original map has different cells and coverage. [EnviDat DOI](https://doi.org/10.16904/envidat.228) · [License metadata](https://api.datacite.org/dois/10.16904/envidat.228)
 
-公开版使用城市代表格，地级行政区全域边界、同口径 GDP、人口普查年龄结构、专业区、气候常年值与贸易流暂无可发布的完整联接。对应统计保持缺值。本地导入继续支持这些字段与可选图层。
+公开版使用城市代表格。地级行政区全域边界、同口径 GDP、人口普查年龄结构、专业区与贸易流暂无可发布的完整联接。对应统计保持缺值。本地导入继续支持这些字段与可选图层。
 
 The public edition uses representative city cells. Full prefecture polygons,
-comparable GDP, census age profiles, specialized districts, climate normals,
-and trade flows are unavailable in this release. The local-data path still
+comparable GDP, census age profiles, specialized districts, and trade flows
+are unavailable in this release. The local-data path still
 accepts those fields and optional layers.
+
+## 本地 M2 视角对照 · Local M2 lens coverage
+
+| 本地 M2 字段 | 公开版覆盖 · Public coverage |
+| --- | --- |
+| `population` | Natural Earth 历史都市区估计；城市代表格 · Historical metro estimates at place cells |
+| `gdp` | 缺地区生产总值的可再分发同口径联接 · No verified reusable city GDP join |
+| `growth` | 缺同一边界口径的可再分发城市时间序列 · No reusable same-boundary city time series |
+| `science` | 缺可再分发的城市研发支出同口径表 · No verified reusable city R&D spending series |
+| `culture` | 缺可再分发的城市公共图书馆同口径表 · No verified reusable city public-library series |
+| `avg_education_years` | 缺同口径地级教育年限 · Missing comparable prefecture-level schooling years |
+| `urbanization_rate` | 缺同口径地级城镇人口与分母 · Missing comparable prefecture-level urban population and denominator |
+| `elderly_65_pct` | 缺同口径地级人口年龄分组 · Missing comparable prefecture-level age groups |
+| `income_per_capita_cny` | 缺可再分发且跨区可比的人均收入表 · No verified reusable and comparable local income tables |
+| `annual_temp_c` | CHELSA 陆地格均值 · CHELSA land-hex average |
+| `annual_precip_mm` | CHELSA 陆地格均值 · CHELSA land-hex average |
+| `earthquake_events` | USGS 查询框内陆地格计数，按格查询范围留空 · USGS catalog count per land hex, blank outside query coverage |
+| `province_population` | 缺可再分发且与公开范围相符的省级普查联接 · No verified reusable province census join |
+| `province_gdp` | 缺各省可再分发的同口径经济表 · No verified reusable comparable province GDP |
+| `province_science` | 缺各省可再分发的研发支出表 · No verified reusable province R&D spending table |
+| `province_culture` | 缺各省可再分发的图书馆统计表 · No verified reusable comparable province library counts |
+| `province_avg_education_years` | 缺各省可再分发的同口径教育数据 · No verified reusable comparable province schooling data |
+| `province_urbanization_rate` | 缺各省可再分发的统一分子及分母 · No verified reusable comparable province numerator and denominator |
+| `province_elderly_65_pct` | 缺可再分发的同口径省级年龄分组 · No verified reusable comparable province age groups |
+| `province_income_per_capita_cny` | 缺可再分发的同口径省级收入表 · No verified reusable comparable province income table |
+| `vegetation_proxy` | HILDA+ 2019 植被类样点占比 · Share of valid HILDA+ 2019 samples in vegetated classes |
+
+The public atlas additionally provides `elevation` from ETOPO1. Its vegetation
+and earthquake counts are grid-level measures with different source or
+aggregation from the local M2 edition. Blank values reflect unavailable data.
 
 ## 重建 · Rebuild
 
@@ -44,6 +79,7 @@ only a static HTTP server.
 ```sh
 python -m pip install -r scripts/requirements.txt
 python scripts/build_nationwide.py --fetch
+python scripts/build_maritime_land.py
 git diff --exit-code -- atlas/
 ```
 

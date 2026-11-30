@@ -273,5 +273,330 @@
       }
     ],
     "title_en": "HILDA+ 2019 land use"
+  },
+  {
+    "id": "chelsa",
+    "title": "CHELSA 气候常年值",
+    "title_en": "CHELSA climate normals",
+    "publisher": "Karger et al. / WSL EnviDat",
+    "license": "CC0 1.0. https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "CHELSA v2.1 BIO1 与 BIO12，1981–2010 年常年值，30 角秒数据重采样至陆地格。",
+    "used_for": "年均气温与年降水量",
+    "vintage": "1981–2010",
+    "homepage": "https://doi.org/10.16904/envidat.228",
+    "files": [
+      {
+        "file": "bio1-0.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 200000,
+        "sha256": "dc5d77001ddf74ceb5ade5ae60887cf4922732316d0ccc9e9b3a6cf20761ff96",
+        "range": "bytes 0-199999/115490323"
+      },
+      {
+        "file": "bio1-22045102.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "bef798d4d697612a488fdf2e0fa294d28b8ad457245a772c2a858c020ebb18ab",
+        "range": "bytes 22045102-30045101/115490323"
+      },
+      {
+        "file": "bio1-30045102.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "13b5b6b663838aa0625abd674143a86b005ce7173948da78d2365dace042feb8",
+        "range": "bytes 30045102-38045101/115490323"
+      },
+      {
+        "file": "bio1-38045102.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "fb01ba059aa767e54eda389af916b71c184b1cfe12f992693416839965d04f0e",
+        "range": "bytes 38045102-46045101/115490323"
+      },
+      {
+        "file": "bio1-46045102.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "46ad07995c9b0ddaeaa1e5ceb66768a9862ec48564803a6f39d6d504984f1411",
+        "range": "bytes 46045102-54045101/115490323"
+      },
+      {
+        "file": "bio1-54045102.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "d07971191e525e0fc40969e617ec4d6e47d5213e238cba090519c5e4a46ebe60",
+        "range": "bytes 54045102-62045101/115490323"
+      },
+      {
+        "file": "bio1-62045102.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "098b1a0fce1316211ede000d56607778e207f1a9fc4f09739bcbc364c677f4e9",
+        "range": "bytes 62045102-70045101/115490323"
+      },
+      {
+        "file": "bio1-70045102.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio1_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 7354885,
+        "sha256": "6e769be140d220d6f46c707725e4fb3cc9b9d86a3d5c3bf54ea2915ff9505e6c",
+        "range": "bytes 70045102-77399986/115490323"
+      },
+      {
+        "file": "bio12-0.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 200000,
+        "sha256": "1285c5f7e845844c324e9c8dff21360f787a37d78d1c77a73239dd36bf4d6db7",
+        "range": "bytes 0-199999/655151886"
+      },
+      {
+        "file": "bio12-118100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "35b73de4806619bcbe44c26f3e06064ee7440a65b1daead7199a05f1d654f561",
+        "range": "bytes 118100983-126100982/655151886"
+      },
+      {
+        "file": "bio12-126100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "7fbe58435b8307d436f521c2255e458898730fb592e6c1b6b0d25a4166503869",
+        "range": "bytes 126100983-134100982/655151886"
+      },
+      {
+        "file": "bio12-134100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "0a508ceccec2b482a46d4d8839194d838815bfc6c379ed23fd14756fad5e8ce6",
+        "range": "bytes 134100983-142100982/655151886"
+      },
+      {
+        "file": "bio12-142100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "c07220678b8e8b7e968ee7a09906c4b82b6f7da4ba4106cc0da29e4a76150dbc",
+        "range": "bytes 142100983-150100982/655151886"
+      },
+      {
+        "file": "bio12-150100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "05c995a4994ad67171606b69df012942fa97373675b5256164a2fb7e43af956b",
+        "range": "bytes 150100983-158100982/655151886"
+      },
+      {
+        "file": "bio12-158100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "5eb1dfdf0aa72ff0c4e37c1e4da0e3b8bfc71abfd0c4183eae97e840214625d5",
+        "range": "bytes 158100983-166100982/655151886"
+      },
+      {
+        "file": "bio12-166100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "5b9b819d11bbe1e5b6bb09ef5a46c40fbcbae1bacd3f072229a630a228288f7f",
+        "range": "bytes 166100983-174100982/655151886"
+      },
+      {
+        "file": "bio12-174100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "7ee8038ce3723a7052f4fc8c80cb18e839f119d8ac1eb3f4b0399976e54c01d7",
+        "range": "bytes 174100983-182100982/655151886"
+      },
+      {
+        "file": "bio12-182100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "e7bc84e6d48b6fa385ea43b9a9674a6b99d6853dfd9f73c9c10981f23e318142",
+        "range": "bytes 182100983-190100982/655151886"
+      },
+      {
+        "file": "bio12-190100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "cdbe4e8914ba2220af15092609efc170e5ad3e9cc9f995b0d9322cfefe8a4c6a",
+        "range": "bytes 190100983-198100982/655151886"
+      },
+      {
+        "file": "bio12-198100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "b23e6cb73f838232fe78ff06668bf739a7ebd7735d247ee45ee1569d39433b2a",
+        "range": "bytes 198100983-206100982/655151886"
+      },
+      {
+        "file": "bio12-206100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "785ba803442e641482b7f9c98c6898733ab56a091f3ce2975d72affc14f59d36",
+        "range": "bytes 206100983-214100982/655151886"
+      },
+      {
+        "file": "bio12-214100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "43267b88c429c7e409ac9da39063078a7825cc04da8da36684c6b65c11e7d093",
+        "range": "bytes 214100983-222100982/655151886"
+      },
+      {
+        "file": "bio12-222100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "42ccce3a26bd74253655c6778172c2817aee575c7e1a6bc6c073a979539acd65",
+        "range": "bytes 222100983-230100982/655151886"
+      },
+      {
+        "file": "bio12-230100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "650818bdff2a733c5fc5551651a359668a9f6f6aac3499b0a483092c50c8847d",
+        "range": "bytes 230100983-238100982/655151886"
+      },
+      {
+        "file": "bio12-238100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "806a981fe40a846c146783896c098e712460605b3046eb9d2b19ca3085b991ab",
+        "range": "bytes 238100983-246100982/655151886"
+      },
+      {
+        "file": "bio12-246100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "51cd0f2a694623dec7ea1d9dcf7147f9f77de9670c1ce39083b7850cfb350f27",
+        "range": "bytes 246100983-254100982/655151886"
+      },
+      {
+        "file": "bio12-254100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "32ed269546716b1b87c89f73c7fee8870b4137b101d003ce797e0c64708cfd85",
+        "range": "bytes 254100983-262100982/655151886"
+      },
+      {
+        "file": "bio12-262100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "7e44644d65be04fa3061a6dfc6a8420f12b4a9c1bc270ca34e5633fc39bb400b",
+        "range": "bytes 262100983-270100982/655151886"
+      },
+      {
+        "file": "bio12-270100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "489ba66f09aed25e5abfc6383e88c5a44769bda4eb0e2944e816b1ecafb73d08",
+        "range": "bytes 270100983-278100982/655151886"
+      },
+      {
+        "file": "bio12-278100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "43424aa04d30509eef53e336361f7d58c1877bf244dbc936c6e2e1e31bcf3a72",
+        "range": "bytes 278100983-286100982/655151886"
+      },
+      {
+        "file": "bio12-286100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "e3a7cdb8b1e179ce0543b09cc2afa8eb313470d4aeccce347c93953d8819f550",
+        "range": "bytes 286100983-294100982/655151886"
+      },
+      {
+        "file": "bio12-294100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "729b4fb8e4c89eeb302fa023bd04b40332dd9d188f03a2ea0af7b65d2739f939",
+        "range": "bytes 294100983-302100982/655151886"
+      },
+      {
+        "file": "bio12-302100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "29e6602a68db2e27a0d16952c2f1584f686e8a8694f5e60839ba6ade0af5f01f",
+        "range": "bytes 302100983-310100982/655151886"
+      },
+      {
+        "file": "bio12-310100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "18aad9015f93e2ecbce0f2f6789e20ce64d6ebf1cccbef1e1dacb4a8b6e1c648",
+        "range": "bytes 310100983-318100982/655151886"
+      },
+      {
+        "file": "bio12-318100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "91c130598758178b4f5bd4ec3b1656d186b66be2097b099c0ba47368e6c161dd",
+        "range": "bytes 318100983-326100982/655151886"
+      },
+      {
+        "file": "bio12-326100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "ffd31f1c37d0e573be1dc4b58123c4f31fc651abd2c6cd2d300c2c60a609a9aa",
+        "range": "bytes 326100983-334100982/655151886"
+      },
+      {
+        "file": "bio12-334100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "f3e281b2f117bec6b1fa9b6ed5098cc016cdce99484aa7c9e4b4736ddf017501",
+        "range": "bytes 334100983-342100982/655151886"
+      },
+      {
+        "file": "bio12-342100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 8000000,
+        "sha256": "d77cb1156b6d40d44efeeed6e85fb8b0c98cd3779c0e30929bfe94407d5a733b",
+        "range": "bytes 342100983-350100982/655151886"
+      },
+      {
+        "file": "bio12-350100983.bin",
+        "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_bio12_1981-2010_V.2.1.tif",
+        "retrieved": "2026-11-28",
+        "bytes": 6668823,
+        "sha256": "bc1cb7c9bb8a8c90c85e6d3d6d4dc16a398eb0dae5cb99028e8ce126d95cc30f",
+        "range": "bytes 350100983-356769805/655151886"
+      }
+    ]
   }
 ]

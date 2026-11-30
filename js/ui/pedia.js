@@ -21,8 +21,8 @@ export class Pedia {
     for(const s of sources) {
       const item=document.createElement('details');item.className='source-item';item.dataset.source=s.id;item.open=s.id===(id||sources[0]?.id);
       const title=document.createElement('summary');title.textContent=localized(s,'title');item.append(title);
-      const meta=document.createElement('p');meta.textContent=[s.publisher,s.vintage,s.used_for].filter(Boolean).join('　·　');item.append(meta);
-      const info=document.createElement('p');info.textContent=[s.description,s.license].filter(Boolean).join('　');item.append(info);
+      const meta=document.createElement('p');meta.textContent=[s.publisher,s.vintage,localized(s,'used_for')].filter(Boolean).join('　·　');item.append(meta);
+      const info=document.createElement('p');info.textContent=[localized(s,'description'),s.license].filter(Boolean).join('　');item.append(info);
       const list=document.createElement('div');list.className='source-files';
       for(const file of s.files) {
         const row=document.createElement('div'),link=document.createElement('a');

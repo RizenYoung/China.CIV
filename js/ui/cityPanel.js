@@ -30,6 +30,8 @@ export class CityPanel {
     }).join('');
     const hasDistricts = d.prefectures.columns.includes('food') ? city.yields?.food != null && city.yields?.production != null : districts != null;
     const content = document.querySelector('#city-content');
+    const caveats = this.app.locale==='en'?city.caveats_en:
+      this.app.locale.startsWith('zh-Hant')?city.caveats_zh_hant:city.caveats;
     content.innerHTML = `<div class="city-meta"><button id="city-province-link">${localized(province) || city.province}</button> · ${city.id}</div>
       <section class="pop-stat"><span>${t(this.app.dataLoader.isPublicAtlas?'atlas_metro_population':'population')}</span><strong>${formatPopulation(city.population)}</strong><small>${t('people_unit')}</small></section>
       <section><h3>${t('age_structure')}</h3><div class="people">${ageFigures || t('no_data')}</div><div class="age-legend">${ageLegend}</div></section>
@@ -37,7 +39,7 @@ export class CityPanel {
       <section><h3>${t('specialized_districts')}</h3>${districtList || (hasDistricts ? t('no_districts') : t('no_data'))}<p>${d.districts?.rule?.text || ''}</p></section>
       <details><summary>${t('lens_group_climate')}</summary>${['annual_temp_c','annual_precip_mm'].map(id=>{
         const lens=d.lenses.lenses.find(l=>l.id===id);return lens?`<p>${localized(lens)} · ${metric(city[id],lens)}</p>`:'';
-      }).join('')}</details><details><summary>${t('data_notes')}</summary><p>${(this.app.locale==='en'&&city.caveats_en||city.caveats||[]).join(' ')}</p></details>`;
+      }).join('')}</details><details><summary>${t('data_notes')}</summary><p>${(caveats||city.caveats||[]).join(' ')}</p></details>`;
     content.querySelector('#city-province-link').onclick = () => { if (province) this.app.openProvince(province); };
     this.panel.hidden = false;
   }

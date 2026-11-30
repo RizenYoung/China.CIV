@@ -8,12 +8,14 @@ import math
 import subprocess
 import struct
 import zlib
+from tempfile import TemporaryDirectory
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
+import rasterio
 import shapely as sh
 from rasterio.io import MemoryFile
 from rasterio.windows import Window
@@ -77,6 +79,37 @@ YIELDS = [
 METRICS = ("population", "gdp", "gdp_per_capita", "growth", *(y[0] for y in YIELDS))
 CITY_NOTE = "人口为 Natural Earth 所列历史都市区估计，范围与年份并不统一。六位编号仅用于本图。"
 CITY_NOTE_EN = "Natural Earth historical metro estimates vary in date and extent. Six-digit IDs are internal atlas identifiers."
+CITY_NOTE_HANT = "人口為 Natural Earth 所列歷史都會區估計，範圍與年份並不統一。六位編號僅用於本圖。"
+SOURCE_COPY = {
+    "natural_earth": ("Natural Earth 中國視角、地理與歷史城市估計",
+        "中國視角國界、省級邊界和城市點。POP_MAX 為歷史都會區人口估計，年份與範圍因地點而異。",
+        "China-view boundaries, provinces and place points. POP_MAX estimates historical metro populations with varying dates and areas.",
+        "地圖輪廓、城市、人口估計、水系與交通", "Boundaries, places, population, rivers and transport"),
+    "etopo": ("NOAA ETOPO1 全球地形與水深",
+        "ETOPO1 2009 年一角分高程與水深模型，按公開地圖的六邊形網格重採樣。",
+        "ETOPO1 2009 one arc-minute relief resampled onto public atlas hexes.",
+        "高程、地形起伏、水深", "Elevation, relief and depth"),
+    "wri": ("全球電廠資料庫",
+        "WRI 與合作機構的 v1.3.0 歷史名錄，選取六類燃料中裝機至少 500 MW 的有座標紀錄。",
+        "WRI and partners, historical v1.3.0 inventory. Six fuel types and reported capacity of at least 500 MW.",
+        "電廠點位與裝機容量", "Power plants and reported nameplate capacity"),
+    "unesco": ("世界遺產名錄 WHC001",
+        "UNESCO WHC001。篩選 ISO CN 條目，保留名稱、列入年份及來源代表點。",
+        "WHC001 records filtered by ISO CN, with names, inscription years and representative points.",
+        "世界遺產代表點", "Representative World Heritage points"),
+    "usgs": ("USGS 歷史地震目錄",
+        "USGS ComCat，1970 至 2020 年，查詢紀錄的震級至少為 6。",
+        "USGS ComCat, 1970–2020, queried for events of magnitude 6 or higher.",
+        "地震顧問與網格計數", "Earthquake panel and counts per hex"),
+    "hilda": ("HILDA+ 2019 土地利用",
+        "Winkler 等人的 2019 年土地利用狀態資料。依地類取樣並彙總，草地與灌叢合併。",
+        "Winkler et al., 2019 land-use states, classified and aggregated. Grassland and shrubland share a class.",
+        "土地利用與植被類樣點占比", "Land use and vegetated land-class sample share"),
+    "chelsa": ("CHELSA 氣候常年值",
+        "CHELSA v2.1 BIO1 與 BIO12，1981–2010 年常年值，30 角秒資料重採樣至陸地格。",
+        "CHELSA v2.1 BIO1 and BIO12, 1981–2010, 30 arc-second data resampled to atlas land hexes.",
+        "年均氣溫與年降水量", "Mean annual temperature and annual precipitation"),
+}
 
 
 def read(path):
@@ -149,6 +182,7 @@ class Atlas:
             geo = self.project(raw)
             central = max(polygons(geo), key=lambda g: g.area).representative_point()
             self.provinces.append(dict(code=code + "0000", abbr=abbr, name=name, name_en=english.replace("_", " "),
+                                       name_i18n=PROVINCE_LABELS[code + "0000"],
                                        label=dict(x=round(central.x, 3), y=round(central.y, 3), angle=0, size=1)))
             shapes.append(geo)
         self.province_tree = sh.STRtree(shapes)
@@ -249,7 +283,8 @@ class Atlas:
                 population=p["POP_MAX"] if p["POP_MAX"] > 0 else None,
                 yields=dict.fromkeys(y[0] for y in YIELDS), gdp=None, growth=None,
                 footprint=[], ranks=dict.fromkeys(METRICS), peers=[],
-                caveats=[CITY_NOTE], caveats_en=[CITY_NOTE_EN], natural_earth_id=p["NE_ID"],
+                caveats=[CITY_NOTE], caveats_en=[CITY_NOTE_EN], caveats_zh_hant=[CITY_NOTE_HANT],
+                natural_earth_id=p["NE_ID"],
             ))
         for rank, city in enumerate(cities, 1):
             if city["population"] is not None:
@@ -322,11 +357,16 @@ class Atlas:
         counts = np.array([(states == code).sum(axis=1) for code in classes])
         maximum = counts.max(axis=0)
         dominant = np.where(maximum > 0, np.array(list(classes.values()))[counts.argmax(axis=0)], 0)
-        valid = np.maximum(1, (states != 99).sum(axis=1))
+        observed = (states != 99).sum(axis=1)
+        valid = np.maximum(1, observed)
         by_class = {key: np.rint(count * 100 / valid).astype(int).tolist()
                     for key, count in zip(("developed", "crop", "pasture", "forest", "grass"), counts)}
         by_class.update(shrub=[0] * self.grid.size, wetland=[0] * self.grid.size)
-        return dominant, by_class
+        vegetation = [
+            round(int(n) / int(d), 6) if d and self.owner[i] >= 0 else None
+            for i, (n, d) in enumerate(zip(counts[1:5].sum(axis=0), observed))
+        ]
+        return dominant, by_class, vegetation
 
     def world(self):
         elev, high, deviation = self.elevation()
@@ -336,7 +376,7 @@ class Atlas:
         relief = np.select([elev >= 2700, (elev >= 2300) | (deviation >= 260), deviation >= 85],
                            [3, 2, 1], default=0)
         relief[water > 0] = 0
-        dominant, percentages = self.land_cover()
+        dominant, percentages, self.vegetation = self.land_cover()
         dominant[water > 0] = 0
         cover_rows = [
             ("none", "未收录土地覆盖", "#858d71"), ("forest_deciduous", "阔叶林", "#2d7a4f"),
@@ -363,7 +403,7 @@ class Atlas:
             elev_max=high.tolist(), water=water.tolist(), relief=relief.tolist(),
             cover=dominant.tolist(), pct=percentages,
             view_scope="natural_earth_china", public_boundaries=self.boundaries,
-            provinces=[{k: p[k] for k in ("code", "abbr", "name", "name_en")} for p in self.provinces],
+            provinces=[{k: p[k] for k in ("code", "abbr", "name", "name_en", "name_i18n")} for p in self.provinces],
             prefectures=[dict(code=c["id"], name=c["name"], province_code=c["province_code"]) for c in self.cities],
             rivers=rivers,
             tables=dict(cover=[dict(id=i, key=k, name=n, color=c) for i, (k, n, c) in enumerate(cover_rows)],
@@ -379,7 +419,7 @@ def acquire(cache, sources, download):
             if download and not target.exists():
                 cmd = ["curl", "-fsSL", "--retry", "2", "--max-time", "120"]
                 if entry.get("range"):
-                    cmd += ["--range", entry["range"].removeprefix("bytes=")]
+                    cmd += ["--range", entry["range"].removeprefix("bytes=").removeprefix("bytes ").split("/")[0]]
                 part = target.with_suffix(target.suffix + ".part")
                 subprocess.run([*cmd, entry["url"], "-o", str(part)], check=True)
                 part.rename(target)
@@ -555,11 +595,79 @@ def earthquakes(atlas):
                 events=events)
 
 
+def climate(atlas, sources):
+    pins = next(source["files"] for source in sources if source["id"] == "chelsa")
+    cells = np.flatnonzero(atlas.owner >= 0)
+    offsets = np.array([(x, y) for x in range(-21, 22, 3) for y in range(-24, 25, 3)
+                        if abs(y) + abs(x) / math.sqrt(3) <= 25])
+    positions = atlas.centers[cells, None, :] + offsets
+    lon, lat = atlas.inverse(positions[:, :, 0], positions[:, :, 1])
+    result = {}
+    for band, key, expected_offset in ((1, "annual_temp_c", -273.15), (12, "annual_precip_mm", 0)):
+        with TemporaryDirectory(dir=atlas.cache) as directory:
+            tiff = Path(directory) / "band.tif"
+            with tiff.open("wb") as stream:
+                entries = [(int(p["file"].split("-")[1].split(".")[0]), p)
+                           for p in pins if p["file"].startswith(f"bio{band}-")]
+                for offset, pin in sorted(entries):
+                    stream.seek(offset)
+                    stream.write((atlas.cache / pin["file"]).read_bytes())
+            with rasterio.open(tiff) as src:
+                assert src.crs.to_epsg() == 4326 and np.isclose(src.res[0], 1 / 120)
+                assert np.isclose(src.scales[0], 0.1) and np.isclose(src.offsets[0], expected_offset)
+                rows = np.floor((lat - src.transform.f) / src.transform.e).astype(int)
+                cols = np.floor((lon - src.transform.c) / src.transform.a).astype(int)
+                assert rows.min() >= 3479 and rows.max() <= 9839
+                r, c = int(rows.min()), int(cols.min())
+                raster = src.read(1, window=Window(c, r, int(cols.max())-c+1, int(rows.max())-r+1))
+                sample = raster[rows-r, cols-c]
+                valid = sample != src.nodata
+                values = (sample * src.scales[0] + src.offsets[0]) * valid
+                counts = valid.sum(axis=1)
+                out = [None] * atlas.grid.size
+                for i, total, n in zip(cells, values.sum(axis=1), counts):
+                    if n:
+                        out[i] = round(float(total) / int(n), 2)
+                result[key] = out
+    return result
+
+
+def earthquake_counts(atlas):
+    rectangles = read(atlas.cache / "quakes.geojson")
+    frequency = Counter()
+    for feature in rectangles["features"]:
+        lon, lat, _ = feature["geometry"]["coordinates"]
+        if 73 <= lon <= 136 and 15 <= lat <= 55:
+            frequency[atlas.grid.cell_at(*atlas.xy(lon, lat))] += 1
+    lon, lat = atlas.inverse(atlas.centers[:, 0], atlas.centers[:, 1])
+    # Retain only cells whose complete footprint lies inside the published rectangle.
+    covered = (lon >= 73.5) & (lon <= 135.5) & (lat >= 15.25) & (lat <= 54.75) & (atlas.owner >= 0)
+    return [frequency[i] if included else None for i, included in enumerate(covered)]
+
+
+def lens(key, group, labels, units, fmt, source, ramp, note, values, domain=None):
+    actual = [value for value in values if value is not None]
+    name = i18n(*labels)
+    detail = i18n(*note)
+    return dict(id=key, group=group, name=name["zh-Hans"], name_i18n=name, unit=units,
+                format=fmt, scale="linear", domain=domain or [min(actual), max(actual)],
+                source=source, ramp=ramp, higher_is="neutral", description=name["zh-Hans"],
+                note=detail["zh-Hans"], note_i18n=detail, values=values)
+
+
 def assemble(atlas, world, sources):
     cities = atlas.cities
-    for province in atlas.provinces:
+    grids = climate(atlas, sources)
+    grids.update(vegetation_proxy=atlas.vegetation, earthquake_events=earthquake_counts(atlas))
+    for city in cities:
+        city.update({key: values[city["cell"]] for key, values in grids.items()})
+    for index, province in enumerate(atlas.provinces):
         province.update(population=None, gdp=None, growth=None, ranks={}, land=None, energy=None,
                         yields=dict.fromkeys(k for k, *_ in YIELDS))
+        for key in ("annual_temp_c", "annual_precip_mm"):
+            observed = [value for owner, value in zip(atlas.owner, grids[key])
+                        if owner == index and value is not None]
+            province[key] = round(sum(observed) / len(observed), 2) if observed else None
     population = [city["population"] for city in cities if city["population"] is not None]
     fields = [dict(key=key, label=zh, label_i18n=i18n(zh, en), unit=unit, format=fmt,
                    source=src, higher_is="neutral", description=note)
@@ -568,25 +676,57 @@ def assemble(atlas, world, sources):
                   ("elevation", "所在格平均高程", "Mean elevation of the containing cell", "m", "int", "etopo", "格内采样均值。"),
                   ("gdp", "地区生产总值", "Gross regional product", "元", "cny", "none", "公开版暂无同口径数据。"),
               )]
-    columns = ["code", "name", "province", "population", "elevation", "gdp", "cell"]
+    additions = [
+        lens("vegetation_proxy", "environment", ("植被类样点占比", "Vegetated land-class sample share", "植被類樣點占比"), "%", "pct", "hilda",
+             ["#f7ec91", "#bfd36c", "#78b45b", "#388553", "#13543f"],
+             ("2019 年 HILDA+ 林地、草灌、牧场和耕地样点占比。有效分母含水域，缺测留空。",
+              "Share of valid samples classified as forest, grass/shrub, pasture or cropland in HILDA+ 2019. The denominator includes water.",
+              "2019 年 HILDA+ 林地、草灌、牧場和耕地樣點占比。有效分母含水域，缺測留空。"), grids["vegetation_proxy"], [0, 1]),
+        lens("earthquake_events", "hazard", ("历史地震记录数", "Historical earthquake records", "歷史地震紀錄數"), "", "int", "usgs",
+             ["#f9e1a8", "#ecac65", "#d66a42", "#a53351", "#5b1c42"],
+             ("1970–2020 年 USGS 目录中每格震级至少 6 的事件数。查询框边缘及框外留空。",
+              "USGS catalog events of magnitude 6 or higher per hex, 1970–2020. The query rectangle margins and exterior are blank.",
+              "1970–2020 年 USGS 目錄中每格震級至少 6 的事件數。查詢框邊緣及框外留空。"), grids["earthquake_events"]),
+        lens("annual_temp_c", "environment", ("年均气温", "Mean annual temperature", "年均氣溫"), "°C", "float", "chelsa",
+             ["#144a91", "#53a0d1", "#f5efde", "#e98b54", "#a12b27"],
+             ("CHELSA v2.1 1981–2010 年常年值，格内有效像元均值。",
+              "CHELSA v2.1 1981–2010 normals averaged across valid samples within the hex.",
+              "CHELSA v2.1 1981–2010 年常年值，格內有效像元均值。"), grids["annual_temp_c"]),
+        lens("annual_precip_mm", "environment", ("年降水量", "Annual precipitation", "年降水量"), "mm", "int", "chelsa",
+             ["#d9f3ff", "#86c8eb", "#409cd3", "#1667a5", "#103563"],
+             ("CHELSA v2.1 1981–2010 年常年值，格内有效像元均值。",
+              "CHELSA v2.1 1981–2010 normals averaged across valid samples within the hex.",
+              "CHELSA v2.1 1981–2010 年常年值，格內有效像元均值。"), grids["annual_precip_mm"]),
+    ]
+    for layer in additions:
+        fields.append(dict(key=layer["id"], label=layer["name"], label_i18n=layer["name_i18n"],
+                           unit=layer["unit"], format=layer["format"], source=layer["source"],
+                           higher_is="neutral", description=layer["note"]))
+    next(field for field in fields if field["key"] == "population")["label_i18n"] = i18n(
+        "历史都市区人口估计", "Historical metro population estimate", "歷史都會區人口估計")
+    next(field for field in fields if field["key"] == "gdp")["label_i18n"] = i18n(
+        "地区生产总值", "Gross regional product", "地區生產總值")
+    columns = ["code", "name", "province", "population", "elevation", "gdp", *grids, "cell"]
     prefs = dict(vintage="Natural Earth historical city points / ETOPO1", fields=fields, columns=columns,
                  rows=[[c["id"], c["name"], c["province"], c["population"], c["elevation"],
-                        c["gdp"], c["cell"]] for c in cities])
+                        c["gdp"], *(c[key] for key in grids), c["cell"]] for c in cities])
     lenses = dict(vintage="Natural Earth / NOAA ETOPO1", groups=[
-        dict(id="public", name="公开数据", name_i18n=i18n("公开数据", "Public data"))], lenses=[
+        dict(id="public", name="人口与地形", name_i18n=i18n("人口与地形", "Population and terrain", "人口與地形")),
+        dict(id="environment", name="气候与地表", name_i18n=i18n("气候与地表", "Climate and land cover", "氣候與地表")),
+        dict(id="hazard", name="灾害记录", name_i18n=i18n("灾害记录", "Hazard records", "災害紀錄"))], lenses=[
         dict(id="population", group="public", name="历史都市区人口估计",
              name_i18n=i18n("历史都市区人口估计", "Historical metro population estimate", "歷史都會區人口估計"),
              unit="人", format="int", scale="log", domain=[min(population), max(population)],
-             source="natural_earth", ramp=["#395563", "#d2bc69", "#e67748"], higher_is="neutral",
-             description=CITY_NOTE, note=CITY_NOTE, note_i18n=i18n(CITY_NOTE, CITY_NOTE_EN),
+             source="natural_earth", ramp=["#ffedac","#edb544","#d87916","#aa410e","#67230e"], higher_is="neutral",
+             description=CITY_NOTE, note=CITY_NOTE, note_i18n=i18n(CITY_NOTE, CITY_NOTE_EN,CITY_NOTE_HANT),
              values=[cities[i]["population"] if i >= 0 else None for i in atlas.indices]),
         dict(id="elevation", group="public", name="平均高程", name_i18n=i18n("平均高程", "Mean elevation"),
              unit="m", format="int", scale="linear", domain=[0, 5500], source="etopo",
              ramp=["#457678", "#c4a86e", "#ece1c7"], higher_is="neutral",
              description="NOAA ETOPO1 格内九点平均。", note="陆地格的九点采样平均。",
-             note_i18n=i18n("陆地格的九点采样平均。", "Mean of nine samples within each land cell."),
+             note_i18n=i18n("陆地格的九点采样平均。", "Mean of nine samples within each land cell.", "陸地格的九點取樣平均。"),
              values=[z if owner >= 0 else None for z, owner in zip(world["elev"], world["owner"])]),
-    ])
+        *additions])
     yields = [dict(key=k, label=zh, icon=k, emoji=emoji, color=color, format=fmt, unit=unit,
                    description="公开版暂无同口径数据。") for k, zh, emoji, color, fmt, unit in YIELDS]
     return dict(world=world, cities=cities, provinces=atlas.provinces, prefectures=prefs, lenses=lenses,
@@ -605,6 +745,11 @@ def main():
     args.cache.mkdir(parents=True, exist_ok=True)
     sources = read(ROOT / "scripts" / "nationwide-sources.json")
     acquire(args.cache, sources, args.fetch)
+    for source in sources:
+        traditional, desc_hant, desc_en, use_hant, use_en = SOURCE_COPY[source["id"]]
+        source["title_i18n"] = i18n(source["title"], source["title_en"], traditional)
+        source["description_i18n"] = i18n(source["description"], desc_en, desc_hant)
+        source["used_for_i18n"] = i18n(source["used_for"], use_en, use_hant)
     atlas = Atlas(args.cache)
     world = atlas.world()
     for city in atlas.cities:
@@ -617,6 +762,9 @@ def main():
     temporary.replace(output / "atlas.json")
     write(output / "wonders.json", heritage(atlas))
     print(f'{len(atlas.provinces)} regions, {len(atlas.cities)} places, {atlas.grid.size} cells')
+
+
+PROVINCE_LABELS = read(ROOT / "contracts" / "cnciv_i18n_v2.json")["provinces_34"]
 
 
 if __name__ == "__main__":

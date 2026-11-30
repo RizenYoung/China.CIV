@@ -27,6 +27,10 @@ export class MapRenderer {
         label_i18n:{'zh-Hans':label,'zh-Hant-CN':traditional,'zh-Hant-TW':traditional,en:item.group?'Nansha Qundao':item.en}};
     });
     this.maritimeHits=[];
+    this.maritimeLand=(data.maritimeLand?.rings||[]).map(ring=>ring.flatMap(([lon,lat])=>{
+      const p=world.projection.projectToMapKm(lon,lat);
+      return [p.x_map,p.y_map];
+    }));
     const evidence=data.world.territorial_features?.geometry_evidence;
     this.territorialGeometryAvailable=evidence?.scope==='local_visualization_only' && evidence.redistribution===false;
     if(this.territorialGeometryAvailable){
@@ -99,6 +103,10 @@ export class MapRenderer {
     if(!this.world.currentLens) {this.drawRelief(ctx);this.drawCropland(ctx);drawTerrainArt(ctx,this);}
     this.drawRiversBorders(ctx);
     this.drawTerritorialFeatures(ctx);
+    if(this.layers.maritime&&c.scale>=c.fitScale*2.3){
+      ctx.strokeStyle='#e6cb94';ctx.lineWidth=1/c.scale;
+      for(const ring of this.maritimeLand)line(ctx,ring);
+    }
     for(const kind of ['roads','rail']) if(this.layers[kind]) {
       const rail=kind==='rail',dash=Math.min(5/c.scale,g.W/2);
       ctx.setLineDash(rail?[dash,dash*.75]:[]);

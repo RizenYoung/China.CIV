@@ -4,8 +4,9 @@
 
 China.CIV is an interactive map drawn in the style of a strategy game. Pan and
 zoom, switch map layers, search for a city, and open its details. You can compare
-historical metro population estimates and elevation on heatmaps, then explore
-them in a table and scatter plot. Map layers show roads, railways, ports,
+historical metro population estimates, elevation, temperature, precipitation,
+vegetated land classes, and historical earthquake counts on heatmaps. Use the
+explorer to compare the mapped places in a table and scatter plot. Map layers show roads, railways, ports,
 airports, power plants, and World Heritage sites. The advisors panel lists
 historical earthquakes.
 
