@@ -1,0 +1,803 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://china-civ.local/contracts/cnciv_schema_v1.json",
+  "title": "《九州风华录 · China.CIV》v1 Data Contract (Frozen)",
+  "description": "《九州风华录 · China.CIV（地级市精雕版）》前后端统一正式冻结数据契约 v1.0。覆盖34省级行政区、~333地级行政区、Albers等面积圆锥投影(中央经线105°E) 25km六边形网格。严格执行轻量化本地数据源红线与零造假原则(缺值必须为null并附note/caveat，禁止填0或插值)。",
+  "type": "object",
+  "required": [
+    "world",
+    "cities",
+    "provinces",
+    "nation",
+    "lenses",
+    "resources",
+    "prefectures",
+    "sources"
+  ],
+  "properties": {
+    "world": { "$ref": "#/$defs/WorldFile" },
+    "cities": {
+      "type": "array",
+      "description": "按常住人口降序排列的地级及以上城市列表(~333个地级单元)",
+      "items": { "$ref": "#/$defs/CityRecord" }
+    },
+    "provinces": {
+      "type": "array",
+      "description": "与 world.provinces 等长且同序的34个省级行政区列表",
+      "items": { "$ref": "#/$defs/ProvinceRecord" }
+    },
+    "nation": { "$ref": "#/$defs/NationFile" },
+    "lenses": { "$ref": "#/$defs/LensesFile" },
+    "resources": { "$ref": "#/$defs/ResourcesFile" },
+    "prefectures": { "$ref": "#/$defs/PrefecturesFile" },
+    "citizens": { "$ref": "#/$defs/CitizensFile" },
+    "districts": { "$ref": "#/$defs/DistrictsFile" },
+    "infrastructure": { "$ref": "#/$defs/InfrastructureFile" },
+    "trade": { "$ref": "#/$defs/TradeFile" },
+    "wonders": { "$ref": "#/$defs/WondersFile" },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/SourceManifest" }
+    }
+  },
+  "$defs": {
+    "NullableNumber": { "type": ["number", "null"] },
+    "NullableInt": { "type": ["integer", "null"] },
+    "NullableString": { "type": ["string", "null"] },
+    "WonderKind": {
+      "type": "string",
+      "enum": ["文明古迹", "山河名胜", "大国重器", "科教重地", "人文与工业遗产"]
+    },
+    "TradeModeId": {
+      "type": "string",
+      "enum": ["sea", "rail", "truck", "air", "water", "pipeline", "other"]
+    },
+    "GridSpec": {
+      "type": "object",
+      "required": ["radius", "cols", "rows"],
+      "properties": {
+        "radius": { "type": "number", "const": 25 },
+        "cols": { "type": "integer", "minimum": 1 },
+        "rows": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "ProjectionSpec": {
+      "type": "object",
+      "required": ["type", "lon0", "lat1", "lat2", "lat0", "min_x", "max_y", "margin"],
+      "properties": {
+        "type": { "type": "string", "const": "albers_equal_area_conic" },
+        "lon0": { "type": "number", "const": 105.0 },
+        "lat1": { "type": "number", "const": 25.0 },
+        "lat2": { "type": "number", "const": 47.0 },
+        "lat0": { "type": "number", "const": 35.0 },
+        "min_x": { "type": "number" },
+        "max_y": { "type": "number" },
+        "margin": { "type": "number", "minimum": 0 }
+      }
+    },
+    "CoverTableEntry": {
+      "type": "object",
+      "required": ["id", "key", "name", "color"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 0, "maximum": 11 },
+        "key": {
+          "type": "string",
+          "enum": [
+            "none",
+            "forest_deciduous",
+            "forest_evergreen",
+            "forest_mixed",
+            "scrub",
+            "grassland",
+            "pasture",
+            "cropland",
+            "wetland",
+            "urban",
+            "barren",
+            "ice"
+          ]
+        },
+        "name": { "type": "string" },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "rule": { "type": "string" }
+      }
+    },
+    "WorldFile": {
+      "type": "object",
+      "required": [
+        "version",
+        "projection",
+        "grid",
+        "width",
+        "height",
+        "margin",
+        "owner",
+        "prefecture",
+        "elev",
+        "water",
+        "relief",
+        "cover",
+        "pct",
+        "tables",
+        "provinces",
+        "prefectures",
+        "rivers"
+      ],
+      "properties": {
+        "version": { "type": "integer", "const": 1 },
+        "projection": { "$ref": "#/$defs/ProjectionSpec" },
+        "grid": { "$ref": "#/$defs/GridSpec" },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "margin": { "type": "number", "minimum": 0 },
+        "owner": {
+          "type": "array",
+          "description": "-1=海洋/水域, -2=境外陆地, >=0=provinces数组下标",
+          "items": { "type": "integer", "minimum": -2 }
+        },
+        "prefecture": {
+          "type": "array",
+          "description": "-1=无归属, >=0=prefectures数组下标",
+          "items": { "type": "integer", "minimum": -1 }
+        },
+        "elev": {
+          "type": "array",
+          "description": "平均高程(米)；陆地为陆地采样均值，海洋为水深(<=0)",
+          "items": { "type": "integer" }
+        },
+        "elev_max": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "water": {
+          "type": "array",
+          "description": "0=陆地, 1=深海, 2=近海/海岸, 3=内陆湖泊",
+          "items": { "type": "integer", "enum": [0, 1, 2, 3] }
+        },
+        "relief": {
+          "type": "array",
+          "description": "0=平原/水面, 1=丘陵, 2=山地, 3=高山/极高山",
+          "items": { "type": "integer", "enum": [0, 1, 2, 3] }
+        },
+        "cover": {
+          "type": "array",
+          "description": "主地类ID(0..11)，与tables.cover对应",
+          "items": { "type": "integer", "minimum": 0, "maximum": 11 }
+        },
+        "pct": {
+          "type": "object",
+          "required": ["forest", "crop", "pasture", "grass", "shrub", "wetland", "developed"],
+          "properties": {
+            "forest": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 100 } },
+            "crop": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 100 } },
+            "pasture": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 100 } },
+            "grass": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 100 } },
+            "shrub": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 100 } },
+            "wetland": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 100 } },
+            "developed": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 100 } }
+          }
+        },
+        "tables": {
+          "type": "object",
+          "required": ["water", "relief", "cover"],
+          "properties": {
+            "water": { "type": "array", "items": { "type": "object" } },
+            "relief": { "type": "array", "items": { "type": "object" } },
+            "cover": {
+              "type": "array",
+              "description": "固化 0..11 全量地表覆盖分类色表，见 SCHEMA_NOTES.md 第5节",
+              "items": { "$ref": "#/$defs/CoverTableEntry" }
+            }
+          }
+        },
+        "provinces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "abbr", "name"],
+            "properties": {
+              "code": { "type": "string", "pattern": "^[0-9]{6}$" },
+              "abbr": { "type": "string" },
+              "name": { "type": "string" },
+              "name_en": { "type": "string" }
+            }
+          }
+        },
+        "prefectures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "name", "province_code"],
+            "properties": {
+              "code": { "type": "string", "pattern": "^[0-9]{6}$" },
+              "name": { "type": "string" },
+              "province_code": { "type": "string", "pattern": "^[0-9]{6}$" }
+            }
+          }
+        },
+        "rivers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "rank", "pts"],
+            "properties": {
+              "name": { "type": "string" },
+              "rank": { "type": "integer", "minimum": 1 },
+              "pts": { "type": "array", "items": { "type": "number" } }
+            }
+          }
+        }
+      }
+    },
+    "YieldsObject": {
+      "type": "object",
+      "required": ["food", "production", "gold", "science", "culture"],
+      "properties": {
+        "food": { "$ref": "#/$defs/NullableNumber" },
+        "production": { "$ref": "#/$defs/NullableNumber" },
+        "gold": { "$ref": "#/$defs/NullableNumber" },
+        "science": { "$ref": "#/$defs/NullableNumber" },
+        "culture": { "$ref": "#/$defs/NullableNumber" }
+      }
+    },
+    "CityRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "full",
+        "province",
+        "admin_level",
+        "capital",
+        "x",
+        "y",
+        "cell",
+        "population",
+        "yields",
+        "gdp",
+        "growth",
+        "footprint",
+        "ranks",
+        "peers"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[0-9]{6}$", "description": "GB/T 2260 6位地级行政区划代码" },
+        "name": { "type": "string", "description": "中文简称(如 北京、深圳)" },
+        "full": { "type": "string", "description": "中文全称(如 北京市、深圳市)" },
+        "name_en": { "type": "string" },
+        "province": { "type": "string", "description": "所属省级简称(如 京、粤)" },
+        "province_code": { "type": "string", "pattern": "^[0-9]{6}$" },
+        "admin_level": {
+          "type": "string",
+          "enum": ["municipality", "sar", "prefecture_city", "autonomous_prefecture", "prefecture", "league", "province_administered", "taiwan_special"]
+        },
+        "capital": { "type": "boolean" },
+        "provincial_capital": { "type": "boolean" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "cell": { "type": "integer", "minimum": 0 },
+        "population": { "$ref": "#/$defs/NullableInt" },
+        "employed": { "$ref": "#/$defs/NullableInt" },
+        "yields": { "$ref": "#/$defs/YieldsObject" },
+        "jobs": { "type": ["object", "null"] },
+        "gdp": { "$ref": "#/$defs/NullableNumber", "description": "地区生产总值(人民币元)" },
+        "gdp_year": { "$ref": "#/$defs/NullableInt" },
+        "gdp_by_industry": { "type": ["object", "null"] },
+        "median_income": { "$ref": "#/$defs/NullableNumber", "description": "人均可支配收入(元)" },
+        "home_price": { "$ref": "#/$defs/NullableNumber", "description": "参考房价(元/㎡)或null" },
+        "unemployment": { "$ref": "#/$defs/NullableNumber" },
+        "growth": { "$ref": "#/$defs/NullableNumber", "description": "常住人口区间变化率(小数, 如0.032)" },
+        "growth_years": {
+          "type": ["array", "null"],
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "footprint": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "pop_series": { "type": ["object", "null"] },
+        "ranks": {
+          "type": "object",
+          "required": ["population", "gdp", "gdp_per_capita", "growth", "food", "production", "gold", "science", "culture"],
+          "properties": {
+            "population": { "$ref": "#/$defs/NullableInt" },
+            "gdp": { "$ref": "#/$defs/NullableInt" },
+            "gdp_per_capita": { "$ref": "#/$defs/NullableInt" },
+            "growth": { "$ref": "#/$defs/NullableInt" },
+            "food": { "$ref": "#/$defs/NullableInt" },
+            "production": { "$ref": "#/$defs/NullableInt" },
+            "gold": { "$ref": "#/$defs/NullableInt" },
+            "science": { "$ref": "#/$defs/NullableInt" },
+            "culture": { "$ref": "#/$defs/NullableInt" }
+          }
+        },
+        "peers": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[0-9]{6}$" }
+        },
+        "caveats": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "ProvinceRecord": {
+      "type": "object",
+      "required": ["code", "abbr", "name", "population", "yields", "gdp", "growth", "ranks", "label", "land", "energy"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[0-9]{6}$" },
+        "abbr": { "type": "string" },
+        "name": { "type": "string" },
+        "name_en": { "type": "string" },
+        "population": { "$ref": "#/$defs/NullableInt" },
+        "employed": { "$ref": "#/$defs/NullableInt" },
+        "yields": { "$ref": "#/$defs/YieldsObject" },
+        "jobs": { "type": ["object", "null"] },
+        "gdp": { "$ref": "#/$defs/NullableNumber" },
+        "gdp_year": { "$ref": "#/$defs/NullableInt" },
+        "growth": { "$ref": "#/$defs/NullableNumber" },
+        "growth_years": { "type": ["array", "null"] },
+        "ranks": { "type": "object" },
+        "label": {
+          "type": ["object", "null"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "angle": { "type": "number" },
+            "size": { "type": "number" }
+          }
+        },
+        "land": { "type": ["object", "null"] },
+        "energy": { "type": ["object", "null"] }
+      }
+    },
+    "NationFile": {
+      "type": "object",
+      "required": ["vintage", "year", "gdp_vintage", "nation", "yields", "industries"],
+      "properties": {
+        "vintage": { "type": "string" },
+        "year": { "type": "integer" },
+        "gdp_vintage": { "type": "string" },
+        "nation": { "type": "object" },
+        "yields": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["key", "icon", "emoji", "label", "color", "unit", "description"],
+            "properties": {
+              "key": { "type": "string", "enum": ["food", "production", "gold", "science", "culture"] },
+              "icon": { "type": "string" },
+              "emoji": { "type": "string" },
+              "label": { "type": "string" },
+              "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+              "unit": { "type": "string" },
+              "format": {
+                "type": "string",
+                "enum": ["int", "cny", "float"],
+                "description": "可选：驱动前端动态格式化 5 大产出的格式枚举"
+              },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "industries": { "type": "object" }
+      }
+    },
+    "LensesFile": {
+      "type": "object",
+      "required": ["vintage", "groups", "lenses"],
+      "properties": {
+        "vintage": { "type": "string" },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "icon": { "type": "string" }
+            }
+          }
+        },
+        "lenses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "group", "name", "unit", "format", "scale", "domain", "ramp", "higher_is", "source", "description", "note", "values"],
+            "properties": {
+              "id": { "type": "string" },
+              "group": { "type": "string" },
+              "name": { "type": "string" },
+              "icon": { "type": "string" },
+              "emoji": { "type": "string" },
+              "unit": { "type": "string" },
+              "format": { "type": "string", "enum": ["int", "cny", "pct", "float", "minutes", "years", "category"] },
+              "scale": { "type": "string", "enum": ["linear", "log"] },
+              "domain": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "number" }
+              },
+              "ramp": {
+                "type": "array",
+                "minItems": 2,
+                "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+              },
+              "higher_is": { "type": "string", "enum": ["good", "bad", "neutral"] },
+              "source": { "type": "string" },
+              "description": { "type": "string" },
+              "note": { "type": "string", "minLength": 1, "description": "必填：数据来源与口径局限说明(caveat)" },
+              "values": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/NullableNumber" }
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "name", "color"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "name": { "type": "string" },
+                    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+                    "description": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ResourcesFile": {
+      "type": "object",
+      "required": ["types", "items", "summary"],
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "category", "emoji", "icon", "color", "unit", "description", "source"]
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "name", "x", "y", "cell", "value", "province", "prefecture"]
+          }
+        },
+        "summary": {
+          "type": "object",
+          "required": ["note", "national", "provinces"]
+        }
+      }
+    },
+    "PrefecturesFile": {
+      "type": "object",
+      "required": ["vintage", "fields", "columns", "rows"],
+      "properties": {
+        "vintage": { "type": "string" },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "label", "format", "unit", "higher_is", "source", "description"]
+          }
+        },
+        "columns": { "type": "array", "items": { "type": "string" } },
+        "rows": {
+          "type": "array",
+          "items": { "type": "array" }
+        }
+      }
+    },
+    "CitizensFile": {
+      "type": "object",
+      "required": ["version", "vintage", "year", "sources", "figures", "rows", "groups", "rule", "national", "cities"],
+      "properties": {
+        "version": { "type": "integer", "const": 1 },
+        "vintage": { "type": "string" },
+        "year": { "type": "integer" },
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "figures": { "type": "object" },
+        "rows": { "type": "object" },
+        "groups": { "type": "object" },
+        "rule": { "type": "object" },
+        "national": { "type": "object" },
+        "cities": { "type": "object" }
+      }
+    },
+    "DistrictsFile": {
+      "type": "object",
+      "required": ["version", "vintage", "year", "sources", "rule", "catalog", "industries", "national", "cities"],
+      "properties": {
+        "version": { "type": "integer", "const": 1 },
+        "vintage": { "type": "string" },
+        "year": { "type": "integer" },
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "rule": { "type": "object" },
+        "catalog": { "type": "array" },
+        "industries": { "type": "object" },
+        "national": { "type": "object" },
+        "cities": { "type": "object" }
+      }
+    },
+    "InfrastructureFile": {
+      "type": "object",
+      "required": ["version", "vintage", "sources", "rules", "road_classes", "rail_tiers", "roads", "rail", "ports", "airports"],
+      "properties": {
+        "version": { "type": "integer", "const": 1 },
+        "vintage": { "type": ["string", "object"] },
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "rules": { "type": "object" },
+        "road_classes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string", "enum": ["expressway", "national", "provincial"] },
+              "name": { "type": "string" }
+            }
+          }
+        },
+        "rail_tiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string", "enum": ["high_speed", "conventional"] },
+              "name": { "type": "string" }
+            }
+          }
+        },
+        "roads": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              { "type": "integer", "minimum": 0 },
+              { "type": "integer", "minimum": 0 },
+              { "type": "string", "enum": ["expressway", "national", "provincial"] },
+              { "$ref": "#/$defs/NullableString" }
+            ]
+          }
+        },
+        "rail": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              { "type": "integer", "minimum": 0 },
+              { "type": "integer", "minimum": 0 },
+              { "type": "string", "enum": ["high_speed", "conventional"] },
+              { "$ref": "#/$defs/NullableString" }
+            ]
+          }
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "province", "city", "type", "rank", "cargo_million_tons", "x", "y", "cell"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "province": { "type": "string", "pattern": "^[0-9]{6}$" },
+              "city": { "$ref": "#/$defs/NullableString" },
+              "type": { "type": "string", "enum": ["coastal", "inland", "container", "bulk", "general"] },
+              "rank": { "$ref": "#/$defs/NullableInt" },
+              "cargo_million_tons": { "$ref": "#/$defs/NullableNumber" },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "cell": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "airports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "province", "city", "type", "rank", "passengers_million", "x", "y", "cell"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "province": { "type": "string", "pattern": "^[0-9]{6}$" },
+              "city": { "$ref": "#/$defs/NullableString" },
+              "type": { "type": "string", "enum": ["international", "domestic", "regional"] },
+              "rank": { "$ref": "#/$defs/NullableInt" },
+              "passengers_million": { "$ref": "#/$defs/NullableNumber" },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "cell": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "TradeFile": {
+      "type": "object",
+      "required": ["version", "vintage", "sources", "rule", "path_note", "modes", "zones", "routes"],
+      "properties": {
+        "version": { "type": "integer", "const": 1 },
+        "vintage": { "type": ["string", "object"] },
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "rule": { "type": "string" },
+        "path_note": { "type": "string" },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "icon"],
+            "properties": {
+              "id": { "$ref": "#/$defs/TradeModeId" },
+              "name": { "type": "string" },
+              "icon": { "type": "string" }
+            }
+          }
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "short", "provinces", "cities", "anchor"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "short": { "type": "string" },
+              "provinces": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^[0-9]{6}$" }
+              },
+              "cities": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^[0-9]{6}$" }
+              },
+              "anchor": {
+                "oneOf": [
+                  { "type": "null" },
+                  {
+                    "type": "object",
+                    "required": ["cell", "x", "y", "city"],
+                    "properties": {
+                      "cell": { "type": "integer", "minimum": 0 },
+                      "x": { "type": "number" },
+                      "y": { "type": "number" },
+                      "city": { "$ref": "#/$defs/NullableString" }
+                    }
+                  }
+                ]
+              },
+              "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            }
+          }
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["a", "b", "rank", "tier", "value_cny_billion", "tons_k", "modes", "top_mode", "path", "description"],
+            "properties": {
+              "a": { "type": "string", "description": "引用 zones[].id" },
+              "b": { "type": "string", "description": "引用 zones[].id" },
+              "rank": { "type": "integer", "minimum": 1 },
+              "tier": { "type": "integer", "enum": [1, 2, 3] },
+              "value_cny_billion": { "$ref": "#/$defs/NullableNumber" },
+              "value_musd": { "$ref": "#/$defs/NullableNumber" },
+              "tons_k": { "$ref": "#/$defs/NullableNumber" },
+              "modes": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/TradeModeId" }
+              },
+              "top_mode": { "$ref": "#/$defs/TradeModeId" },
+              "path": {
+                "type": "array",
+                "items": { "type": "integer", "minimum": 0 }
+              },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "WondersFile": {
+      "type": "object",
+      "required": ["version", "vintage", "sources", "rules", "national", "wonders"],
+      "properties": {
+        "version": { "type": "integer", "const": 1 },
+        "vintage": { "type": ["string", "object"] },
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "name", "icon", "color", "text"],
+            "properties": {
+              "id": { "type": "string" },
+              "kind": { "$ref": "#/$defs/WonderKind" },
+              "name": { "type": "string" },
+              "icon": { "type": "string" },
+              "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "national": {
+          "type": "object",
+          "required": ["count", "types"],
+          "properties": {
+            "count": { "type": "integer", "minimum": 0 },
+            "types": { "type": "object" }
+          }
+        },
+        "wonders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "short", "kind", "rule", "rank", "metrics", "x", "y", "cell", "cells", "province", "prefecture", "description"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "short": { "type": "string" },
+              "kind": { "$ref": "#/$defs/WonderKind" },
+              "rule": { "type": "string" },
+              "rank": { "type": "integer", "minimum": 1 },
+              "metrics": { "type": "object" },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "cell": { "type": "integer", "minimum": 0 },
+              "cells": {
+                "oneOf": [
+                  { "type": "null" },
+                  { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+                ]
+              },
+              "province": { "type": "string", "pattern": "^[0-9]{6}$" },
+              "prefecture": {
+                "oneOf": [
+                  { "type": "null" },
+                  { "type": "string", "pattern": "^[0-9]{6}$" }
+                ]
+              },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "SourceManifest": {
+      "type": "object",
+      "required": ["id", "title", "publisher", "license", "description", "used_for", "vintage", "files"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "publisher": { "type": "string" },
+        "homepage": { "type": "string" },
+        "license": { "type": "string" },
+        "description": { "type": "string" },
+        "used_for": { "type": "string" },
+        "vintage": { "type": "string" },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["file", "url", "retrieved", "sha256", "bytes"]
+          }
+        }
+      }
+    }
+  }
+}

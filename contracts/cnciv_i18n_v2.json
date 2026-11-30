@@ -1,0 +1,535 @@
+{
+  "_meta": {
+    "status": "frozen_baseline_v2",
+    "description": "《九州风华录 · China.CIV》v2 正式冻结四语基准词表。包含界面术语、行政区名称与地图标注。",
+    "locales": [
+      "zh-Hans",
+      "zh-Hant-CN",
+      "zh-Hant-TW",
+      "en"
+    ],
+    "territory_compliance_rule": "所有省区、台湾省及其附属岛屿（含钓鱼岛）、西藏（含藏南）、新疆（含阿克赛钦）、南海诸岛（含黄岩岛与曾母暗沙）及十段线（含台湾岛以东第10段）四语称谓严格对齐中国政府官方公开标准地图口径；双繁体在法定区划与领土称谓上必须逐字一致；严禁将台湾省或港澳特区与主权国家并列。"
+  },
+  "ui": {
+    "app_title": {
+      "zh-Hans": "九州风华录 · China.CIV",
+      "zh-Hant-CN": "九州風華錄 · China.CIV",
+      "zh-Hant-TW": "九州風華錄 · China.CIV",
+      "en": "China.CIV — Atlas of China"
+    },
+    "brand_country": {
+      "zh-Hans": "中华人民共和国",
+      "zh-Hant-CN": "中華人民共和國",
+      "zh-Hant-TW": "中華人民共和國",
+      "en": "China"
+    },
+    "lang_label": {
+      "zh-Hans": "语言",
+      "zh-Hant-CN": "語言",
+      "zh-Hant-TW": "語言",
+      "en": "Language"
+    },
+    "lang_options": {
+      "zh-Hans": "简体中文",
+      "zh-Hant-CN": "繁體中文（標準轉繁）",
+      "zh-Hant-TW": "繁體中文（港台慣用）",
+      "en": "English"
+    },
+    "search_placeholder": {
+      "zh-Hans": "搜索城市与省级行政区",
+      "zh-Hant-CN": "搜索城市與省級行政區",
+      "zh-Hant-TW": "搜尋城市與省級行政區",
+      "en": "Search cities & provinces"
+    },
+    "btn_advisors": {
+      "zh-Hans": "政务顾问",
+      "zh-Hant-CN": "政務顧問",
+      "zh-Hant-TW": "政務顧問",
+      "en": "Advisors"
+    },
+    "btn_explorer": {
+      "zh-Hans": "制图官探索器",
+      "zh-Hant-CN": "製圖官探索器",
+      "zh-Hant-TW": "製圖官探索器",
+      "en": "Cartographer's Explorer"
+    },
+    "btn_explorer_short": {
+      "zh-Hans": "探索器",
+      "zh-Hant-CN": "探索器",
+      "zh-Hant-TW": "探索器",
+      "en": "Explorer"
+    },
+    "btn_almanac": {
+      "zh-Hans": "国情典籍",
+      "zh-Hant-CN": "國情典籍",
+      "zh-Hant-TW": "國情典籍",
+      "en": "Almanac & Provenance"
+    },
+    "btn_almanac_short": {
+      "zh-Hans": "国情典籍",
+      "zh-Hant-CN": "國情典籍",
+      "zh-Hant-TW": "國情典籍",
+      "en": "Almanac"
+    },
+    "yield_gold_full": {
+      "zh-Hans": "地区生产总值 (GRP)",
+      "zh-Hant-CN": "地區生產總值 (GRP)",
+      "zh-Hant-TW": "地區生產總值 (GRP)",
+      "en": "Gross Regional Product (GRP)"
+    },
+    "btn_share": {
+      "zh-Hans": "分享视图",
+      "zh-Hant-CN": "分享視圖",
+      "zh-Hant-TW": "分享檢視",
+      "en": "Share"
+    },
+    "btn_help": {
+      "zh-Hans": "操作指南",
+      "zh-Hant-CN": "操作指南",
+      "zh-Hant-TW": "操作說明",
+      "en": "Help"
+    },
+    "lens_terrain": {
+      "zh-Hans": "山河地形",
+      "zh-Hant-CN": "山河地形",
+      "zh-Hant-TW": "山河地形",
+      "en": "Terrain"
+    },
+    "lens_more": {
+      "zh-Hans": "更多视角",
+      "zh-Hant-CN": "更多視角",
+      "zh-Hant-TW": "更多圖層視角",
+      "en": "Lenses"
+    },
+    "no_data": {
+      "zh-Hans": "暂无数据",
+      "zh-Hant-CN": "暫無數據",
+      "zh-Hant-TW": "暫無資料",
+      "en": "No Published Data"
+    },
+    "caveat_toggle": {
+      "zh-Hans": "指标来源与口径",
+      "zh-Hant-CN": "指標來源與口徑",
+      "zh-Hant-TW": "指標來源與口徑說明",
+      "en": "Scope & Caveats"
+    },
+    "map_layers_menu": {
+      "zh-Hans": "地图图层",
+      "zh-Hant-CN": "地圖圖層",
+      "zh-Hant-TW": "地圖圖層",
+      "en": "Map Layers"
+    },
+    "layer_resources": {
+      "zh-Hans": "能源与资源",
+      "zh-Hant-CN": "能源與資源",
+      "zh-Hant-TW": "能源與資源",
+      "en": "Resources"
+    },
+    "layer_roads": {
+      "zh-Hans": "公路干线",
+      "zh-Hant-CN": "公路幹線",
+      "zh-Hant-TW": "公路幹線",
+      "en": "Highways"
+    },
+    "layer_rail": {
+      "zh-Hans": "铁路与高铁",
+      "zh-Hant-CN": "鐵路與高鐵",
+      "zh-Hant-TW": "鐵路與高鐵",
+      "en": "Railways & HSR"
+    },
+    "layer_ports": {
+      "zh-Hans": "主要港口",
+      "zh-Hant-CN": "主要港口",
+      "zh-Hant-TW": "主要港口",
+      "en": "Major Ports"
+    },
+    "layer_airports": {
+      "zh-Hans": "枢纽机场",
+      "zh-Hant-CN": "樞紐機場",
+      "zh-Hant-TW": "樞紐機場",
+      "en": "Hub Airports"
+    },
+    "layer_wonders": {
+      "zh-Hans": "华夏奇观",
+      "zh-Hant-CN": "華夏奇觀",
+      "zh-Hant-TW": "華夏奇觀",
+      "en": "Wonders"
+    },
+    "layer_trade": {
+      "zh-Hans": "区际贸易流",
+      "zh-Hant-CN": "區際貿易流",
+      "zh-Hant-TW": "區域間貿易流",
+      "en": "Inter-regional Trade"
+    },
+    "province_panel_rank_note": {
+      "zh-Hans": "全国 34 个省级行政区排名",
+      "zh-Hant-CN": "全國 34 個省級行政區排名",
+      "zh-Hant-TW": "全國 34 個省級行政區排名",
+      "en": "Rank among 34 provincial-level divisions"
+    }
+  },
+  "yields": {
+    "food": {
+      "zh-Hans": "粮食",
+      "zh-Hant-CN": "糧食",
+      "zh-Hant-TW": "糧食",
+      "en": "Food"
+    },
+    "production": {
+      "zh-Hans": "工业",
+      "zh-Hant-CN": "工業",
+      "zh-Hant-TW": "工業",
+      "en": "Production"
+    },
+    "gold": {
+      "zh-Hans": "经济",
+      "zh-Hant-CN": "經濟",
+      "zh-Hant-TW": "經濟",
+      "en": "Economy"
+    },
+    "science": {
+      "zh-Hans": "科技",
+      "zh-Hant-CN": "科技",
+      "zh-Hant-TW": "科技",
+      "en": "Science"
+    },
+    "culture": {
+      "zh-Hans": "文化",
+      "zh-Hant-CN": "文化",
+      "zh-Hant-TW": "文化",
+      "en": "Culture"
+    }
+  },
+  "wonder_kinds": {
+    "ancient_heritage": {
+      "zh-Hans": "文明古迹",
+      "zh-Hant-CN": "文明古蹟",
+      "zh-Hant-TW": "文明古蹟",
+      "en": "Ancient Heritage & UNESCO Sites"
+    },
+    "natural_scenery": {
+      "zh-Hans": "山河名胜",
+      "zh-Hant-CN": "山河名勝",
+      "zh-Hant-TW": "山河名勝",
+      "en": "Natural Heritage & Scenic Areas"
+    },
+    "mega_engineering": {
+      "zh-Hans": "大国重器",
+      "zh-Hant-CN": "大國重器",
+      "zh-Hant-TW": "重大工程與科學設施",
+      "en": "Mega-Engineering & Scientific Facilities"
+    },
+    "academy_hub": {
+      "zh-Hans": "科教重地",
+      "zh-Hant-CN": "科教重地",
+      "zh-Hant-TW": "科教重鎮",
+      "en": "Universities & Research Hubs"
+    },
+    "industrial_heritage": {
+      "zh-Hans": "人文与工业遗产",
+      "zh-Hant-CN": "人文與工業遺產",
+      "zh-Hant-TW": "人文與工業遺產",
+      "en": "Cultural & Industrial Heritage"
+    }
+  },
+  "provinces_34": {
+    "110000": {
+      "zh-Hans": "北京市",
+      "zh-Hant-CN": "北京市",
+      "zh-Hant-TW": "北京市",
+      "en": "Beijing"
+    },
+    "120000": {
+      "zh-Hans": "天津市",
+      "zh-Hant-CN": "天津市",
+      "zh-Hant-TW": "天津市",
+      "en": "Tianjin"
+    },
+    "130000": {
+      "zh-Hans": "河北省",
+      "zh-Hant-CN": "河北省",
+      "zh-Hant-TW": "河北省",
+      "en": "Hebei"
+    },
+    "140000": {
+      "zh-Hans": "山西省",
+      "zh-Hant-CN": "山西省",
+      "zh-Hant-TW": "山西省",
+      "en": "Shanxi"
+    },
+    "150000": {
+      "zh-Hans": "内蒙古自治区",
+      "zh-Hant-CN": "內蒙古自治區",
+      "zh-Hant-TW": "內蒙古自治區",
+      "en": "Inner Mongolia"
+    },
+    "210000": {
+      "zh-Hans": "辽宁省",
+      "zh-Hant-CN": "遼寧省",
+      "zh-Hant-TW": "遼寧省",
+      "en": "Liaoning"
+    },
+    "220000": {
+      "zh-Hans": "吉林省",
+      "zh-Hant-CN": "吉林省",
+      "zh-Hant-TW": "吉林省",
+      "en": "Jilin"
+    },
+    "230000": {
+      "zh-Hans": "黑龙江省",
+      "zh-Hant-CN": "黑龍江省",
+      "zh-Hant-TW": "黑龍江省",
+      "en": "Heilongjiang"
+    },
+    "310000": {
+      "zh-Hans": "上海市",
+      "zh-Hant-CN": "上海市",
+      "zh-Hant-TW": "上海市",
+      "en": "Shanghai"
+    },
+    "320000": {
+      "zh-Hans": "江苏省",
+      "zh-Hant-CN": "江蘇省",
+      "zh-Hant-TW": "江蘇省",
+      "en": "Jiangsu"
+    },
+    "330000": {
+      "zh-Hans": "浙江省",
+      "zh-Hant-CN": "浙江省",
+      "zh-Hant-TW": "浙江省",
+      "en": "Zhejiang"
+    },
+    "340000": {
+      "zh-Hans": "安徽省",
+      "zh-Hant-CN": "安徽省",
+      "zh-Hant-TW": "安徽省",
+      "en": "Anhui"
+    },
+    "350000": {
+      "zh-Hans": "福建省",
+      "zh-Hant-CN": "福建省",
+      "zh-Hant-TW": "福建省",
+      "en": "Fujian"
+    },
+    "360000": {
+      "zh-Hans": "江西省",
+      "zh-Hant-CN": "江西省",
+      "zh-Hant-TW": "江西省",
+      "en": "Jiangxi"
+    },
+    "370000": {
+      "zh-Hans": "山东省",
+      "zh-Hant-CN": "山東省",
+      "zh-Hant-TW": "山東省",
+      "en": "Shandong"
+    },
+    "410000": {
+      "zh-Hans": "河南省",
+      "zh-Hant-CN": "河南省",
+      "zh-Hant-TW": "河南省",
+      "en": "Henan"
+    },
+    "420000": {
+      "zh-Hans": "湖北省",
+      "zh-Hant-CN": "湖北省",
+      "zh-Hant-TW": "湖北省",
+      "en": "Hubei"
+    },
+    "430000": {
+      "zh-Hans": "湖南省",
+      "zh-Hant-CN": "湖南省",
+      "zh-Hant-TW": "湖南省",
+      "en": "Hunan"
+    },
+    "440000": {
+      "zh-Hans": "广东省",
+      "zh-Hant-CN": "廣東省",
+      "zh-Hant-TW": "廣東省",
+      "en": "Guangdong"
+    },
+    "450000": {
+      "zh-Hans": "广西壮族自治区",
+      "zh-Hant-CN": "廣西壯族自治區",
+      "zh-Hant-TW": "廣西壯族自治區",
+      "en": "Guangxi"
+    },
+    "460000": {
+      "zh-Hans": "海南省",
+      "zh-Hant-CN": "海南省",
+      "zh-Hant-TW": "海南省",
+      "en": "Hainan"
+    },
+    "500000": {
+      "zh-Hans": "重庆市",
+      "zh-Hant-CN": "重慶市",
+      "zh-Hant-TW": "重慶市",
+      "en": "Chongqing"
+    },
+    "510000": {
+      "zh-Hans": "四川省",
+      "zh-Hant-CN": "四川省",
+      "zh-Hant-TW": "四川省",
+      "en": "Sichuan"
+    },
+    "520000": {
+      "zh-Hans": "贵州省",
+      "zh-Hant-CN": "貴州省",
+      "zh-Hant-TW": "貴州省",
+      "en": "Guizhou"
+    },
+    "530000": {
+      "zh-Hans": "云南省",
+      "zh-Hant-CN": "雲南省",
+      "zh-Hant-TW": "雲南省",
+      "en": "Yunnan"
+    },
+    "540000": {
+      "zh-Hans": "西藏自治区",
+      "zh-Hant-CN": "西藏自治區",
+      "zh-Hant-TW": "西藏自治區",
+      "en": "Xizang (Tibet)"
+    },
+    "610000": {
+      "zh-Hans": "陕西省",
+      "zh-Hant-CN": "陝西省",
+      "zh-Hant-TW": "陝西省",
+      "en": "Shaanxi"
+    },
+    "620000": {
+      "zh-Hans": "甘肃省",
+      "zh-Hant-CN": "甘肅省",
+      "zh-Hant-TW": "甘肅省",
+      "en": "Gansu"
+    },
+    "630000": {
+      "zh-Hans": "青海省",
+      "zh-Hant-CN": "青海省",
+      "zh-Hant-TW": "青海省",
+      "en": "Qinghai"
+    },
+    "640000": {
+      "zh-Hans": "宁夏回族自治区",
+      "zh-Hant-CN": "寧夏回族自治區",
+      "zh-Hant-TW": "寧夏回族自治區",
+      "en": "Ningxia"
+    },
+    "650000": {
+      "zh-Hans": "新疆维吾尔自治区",
+      "zh-Hant-CN": "新疆維吾爾自治區",
+      "zh-Hant-TW": "新疆維吾爾自治區",
+      "en": "Xinjiang"
+    },
+    "710000": {
+      "zh-Hans": "台湾省",
+      "zh-Hant-CN": "台灣省",
+      "zh-Hant-TW": "台灣省",
+      "en": "Taiwan Province"
+    },
+    "810000": {
+      "zh-Hans": "香港特别行政区",
+      "zh-Hant-CN": "香港特別行政區",
+      "zh-Hant-TW": "香港特別行政區",
+      "en": "Hong Kong SAR"
+    },
+    "820000": {
+      "zh-Hans": "澳门特别行政区",
+      "zh-Hant-CN": "澳門特別行政區",
+      "zh-Hant-TW": "澳門特別行政區",
+      "en": "Macao SAR"
+    }
+  },
+  "territorial_and_maritime_labels": {
+    "diaoyu_islands": {
+      "zh-Hans": "钓鱼岛及其附属岛屿",
+      "zh-Hant-CN": "釣魚島及其附屬島嶼",
+      "zh-Hant-TW": "釣魚島及其附屬島嶼",
+      "en": "Diaoyu Dao and its affiliated islands"
+    },
+    "south_china_sea_islands": {
+      "zh-Hans": "南海诸岛",
+      "zh-Hant-CN": "南海諸島",
+      "zh-Hant-TW": "南海諸島",
+      "en": "South China Sea Islands"
+    },
+    "dongsha": {
+      "zh-Hans": "东沙群岛",
+      "zh-Hant-CN": "東沙群島",
+      "zh-Hant-TW": "東沙群島",
+      "en": "Dongsha Islands"
+    },
+    "xisha": {
+      "zh-Hans": "西沙群岛",
+      "zh-Hant-CN": "西沙群島",
+      "zh-Hant-TW": "西沙群島",
+      "en": "Xisha Islands"
+    },
+    "zhongsha": {
+      "zh-Hans": "中沙群岛",
+      "zh-Hant-CN": "中沙群島",
+      "zh-Hant-TW": "中沙群島",
+      "en": "Zhongsha Islands"
+    },
+    "huangyan_dao": {
+      "zh-Hans": "黄岩岛",
+      "zh-Hant-CN": "黃岩島",
+      "zh-Hant-TW": "黃岩島",
+      "en": "Huangyan Dao"
+    },
+    "nansha": {
+      "zh-Hans": "南沙群岛",
+      "zh-Hant-CN": "南沙群島",
+      "zh-Hant-TW": "南沙群島",
+      "en": "Nansha Islands"
+    },
+    "zengmu_ansha": {
+      "zh-Hans": "曾母暗沙",
+      "zh-Hant-CN": "曾母暗沙",
+      "zh-Hant-TW": "曾母暗沙",
+      "en": "Zengmu Ansha"
+    },
+    "ten_dash_line": {
+      "zh-Hans": "中国海疆断续线",
+      "zh-Hant-CN": "中國海疆斷續線",
+      "zh-Hant-TW": "中國海疆斷續線",
+      "en": "China Maritime Boundary Dash Line (Ten-Dash Line)"
+    },
+    "zangnan": {
+      "zh-Hans": "藏南地区",
+      "zh-Hant-CN": "藏南地區",
+      "zh-Hant-TW": "藏南地區",
+      "en": "Zangnan (Southern Xizang)"
+    },
+    "aksai_chin": {
+      "zh-Hans": "阿克赛钦",
+      "zh-Hant-CN": "阿克賽欽",
+      "zh-Hant-TW": "阿克賽欽",
+      "en": "Aksai Chin"
+    }
+  },
+  "boundary_labels": {
+    "national_border": {
+      "zh-Hans": "国界",
+      "zh-Hant-CN": "國界",
+      "zh-Hant-TW": "國界",
+      "en": "National Boundary"
+    },
+    "provincial_border": {
+      "zh-Hans": "省级行政界",
+      "zh-Hant-CN": "省級行政界",
+      "zh-Hant-TW": "省級行政界",
+      "en": "Provincial Boundary"
+    },
+    "prefectural_border": {
+      "zh-Hans": "地级行政界",
+      "zh-Hant-CN": "地級行政界",
+      "zh-Hant-TW": "地級行政界",
+      "en": "Prefectural Boundary"
+    },
+    "ten_dash_line": {
+      "zh-Hans": "中国海疆断续线（十段线）",
+      "zh-Hant-CN": "中國海疆斷續線（十段線）",
+      "zh-Hant-TW": "中國海疆斷續線（十段線）",
+      "en": "China Maritime Boundary Dash Line (Ten-Dash Line)"
+    }
+  }
+}

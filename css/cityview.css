@@ -1,0 +1,168 @@
+/* City View 抽屉专用样式 */
+
+#city-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.city-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.city-header {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: var(--gap-md);
+}
+
+.city-emblem {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: rgba(201, 164, 92, 0.1);
+  border: 1px solid var(--line);
+  font-size: 28px;
+}
+
+.city-titles h1 {
+  margin: 0;
+  font: bold 20px var(--serif);
+  color: var(--gold-bright);
+}
+
+.city-titles .subtitle {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+
+.city-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-md);
+}
+
+.stat-block {
+  padding: var(--gap-sm);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font: bold 18px var(--serif);
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.citizens-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  padding: var(--gap-sm) 0;
+}
+
+.citizen {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.citizen:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 2px rgba(201, 164, 92, 0.6));
+}
+
+.citizen[data-type="agriculture"] {
+  background: var(--forest-light);
+  color: white;
+}
+
+.citizen[data-type="manufacturing"] {
+  background: var(--urban);
+  color: white;
+}
+
+.citizen[data-type="commerce"] {
+  background: var(--gold);
+  color: white;
+}
+
+.citizen[data-type="science"] {
+  background: var(--gold-bright);
+  color: #000;
+}
+
+.citizen[data-type="culture"] {
+  background: var(--ink-dim);
+  color: white;
+}
+
+.yields-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.yield-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.yield-row:last-child {
+  border-bottom: none;
+}
+
+.yield-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.yield-name .ico {
+  font-size: 14px;
+}
+
+.yield-value {
+  font: bold 14px var(--serif);
+  color: var(--gold-bright);
+  text-align: right;
+  min-width: 100px;
+  font-variant-numeric: tabular-nums;
+}
+
+.section {
+  padding-top: var(--gap-md);
+  border-top: 1px solid var(--line);
+}
+
+.section h3 {
+  margin: 0 0 var(--gap-sm);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: normal;
+}

@@ -1,0 +1,11 @@
+/local-data/
+/data/
+/data-m2/
+/dist/
+/dist-m2/
+/screenshots*/
+__pycache__/
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,659 @@
+{
+  "_meta": {
+    "phase": "M2-3a",
+    "review_status": "approved_m2-3",
+    "reviewer": "壳壳（claude opus 5.5）",
+    "source": "m2_i18n_review_pack.json",
+    "note": "M2-3a 精校版：修正 5 项必改点（漏转繁、台字统一、大陆标准转繁词汇、全角空格、英文自然度）；并经总控复核补齐 brand_short / stat_year_prefix / compass_north 三项实机硬编码词条。冻结词表 cnciv_i18n_v2.json 的 34 省/海疆/5 产出/奇观核心项保持原样。",
+    "locales": [
+      "zh-Hans",
+      "zh-Hant-CN",
+      "zh-Hant-TW",
+      "en"
+    ]
+  },
+  "ui": {
+    "app_title": {
+      "zh-Hans": "九州风华录 · China.CIV",
+      "zh-Hant-CN": "九州風華錄 · China.CIV",
+      "zh-Hant-TW": "九州風華錄 · China.CIV",
+      "en": "China.CIV — Atlas of China"
+    },
+    "brand_short": {
+      "zh-Hans": "九州风华录",
+      "zh-Hant-CN": "九州風華錄",
+      "zh-Hant-TW": "九州風華錄",
+      "en": "China.CIV"
+    },
+    "stat_year_prefix": {
+      "zh-Hans": "统计年份",
+      "zh-Hant-CN": "統計年份",
+      "zh-Hant-TW": "統計年份",
+      "en": "Data Year"
+    },
+    "compass_north": {
+      "zh-Hans": "北",
+      "zh-Hant-CN": "北",
+      "zh-Hant-TW": "北",
+      "en": "N"
+    },
+    "lang_label": {
+      "zh-Hans": "语言",
+      "zh-Hant-CN": "語言",
+      "zh-Hant-TW": "語言",
+      "en": "Language"
+    },
+    "lang_options": {
+      "zh-Hans": "简体中文",
+      "zh-Hant-CN": "繁體中文（標準轉繁）",
+      "zh-Hant-TW": "繁體中文（港台慣用）",
+      "en": "English"
+    },
+    "lang_zh_hans": {
+      "zh-Hans": "简体中文",
+      "zh-Hant-CN": "簡體中文",
+      "zh-Hant-TW": "簡體中文",
+      "en": "Simplified Chinese"
+    },
+    "lang_zh_hant_cn": {
+      "zh-Hans": "繁体中文（标准转繁）",
+      "zh-Hant-CN": "繁體中文（標準轉繁）",
+      "zh-Hant-TW": "繁體中文（標準轉繁）",
+      "en": "Traditional Chinese (Standard)"
+    },
+    "lang_zh_hant_tw": {
+      "zh-Hans": "繁体中文（港台惯用）",
+      "zh-Hant-CN": "繁體中文（港台慣用）",
+      "zh-Hant-TW": "繁體中文（港台慣用）",
+      "en": "Traditional Chinese (Taiwan & Hong Kong)"
+    },
+    "lang_en": {
+      "zh-Hans": "英语",
+      "zh-Hant-CN": "英語",
+      "zh-Hant-TW": "英語",
+      "en": "English"
+    },
+    "search_placeholder": {
+      "zh-Hans": "搜索城市与省级行政区",
+      "zh-Hant-CN": "搜索城市與省級行政區",
+      "zh-Hant-TW": "搜尋城市與省級行政區",
+      "en": "Search cities & provinces"
+    },
+    "btn_share": {
+      "zh-Hans": "分享视图",
+      "zh-Hant-CN": "分享視圖",
+      "zh-Hant-TW": "分享檢視",
+      "en": "Share"
+    },
+    "btn_advisors": {
+      "zh-Hans": "政务顾问",
+      "zh-Hant-CN": "政務顧問",
+      "zh-Hant-TW": "政務顧問",
+      "en": "Advisors"
+    },
+    "btn_explorer": {
+      "zh-Hans": "制图官探索器",
+      "zh-Hant-CN": "製圖官探索器",
+      "zh-Hant-TW": "製圖官探索器",
+      "en": "Cartographer's Explorer"
+    },
+    "btn_explorer_short": {
+      "zh-Hans": "探索器",
+      "zh-Hant-CN": "探索器",
+      "zh-Hant-TW": "探索器",
+      "en": "Explorer"
+    },
+    "btn_almanac": {
+      "zh-Hans": "国情典籍",
+      "zh-Hant-CN": "國情典籍",
+      "zh-Hant-TW": "國情典籍",
+      "en": "Almanac & Provenance"
+    },
+    "btn_almanac_short": {
+      "zh-Hans": "国情典籍",
+      "zh-Hant-CN": "國情典籍",
+      "zh-Hant-TW": "國情典籍",
+      "en": "Almanac"
+    },
+    "lens_terrain": {
+      "zh-Hans": "山河地形",
+      "zh-Hant-CN": "山河地形",
+      "zh-Hant-TW": "山河地形",
+      "en": "Terrain"
+    },
+    "map_layers_menu": {
+      "zh-Hans": "地图图层",
+      "zh-Hant-CN": "地圖圖層",
+      "zh-Hant-TW": "地圖圖層",
+      "en": "Map Layers"
+    },
+    "layer_borders": {
+      "zh-Hans": "省市边界",
+      "zh-Hant-CN": "省市邊界",
+      "zh-Hant-TW": "省市界線",
+      "en": "Administrative boundaries"
+    },
+    "layer_labels": {
+      "zh-Hans": "省级地名",
+      "zh-Hant-CN": "省級地名",
+      "zh-Hant-TW": "省級地名",
+      "en": "Province labels"
+    },
+    "layer_banners": {
+      "zh-Hans": "城市横幅",
+      "zh-Hant-CN": "城市橫幅",
+      "zh-Hant-TW": "城市橫幅",
+      "en": "City banners"
+    },
+    "layer_resources": {
+      "zh-Hans": "能源与资源",
+      "zh-Hant-CN": "能源與資源",
+      "zh-Hant-TW": "能源與資源",
+      "en": "Resources"
+    },
+    "layer_ports": {
+      "zh-Hans": "主要港口",
+      "zh-Hant-CN": "主要港口",
+      "zh-Hant-TW": "主要港口",
+      "en": "Major Ports"
+    },
+    "layer_airports": {
+      "zh-Hans": "枢纽机场",
+      "zh-Hant-CN": "樞紐機場",
+      "zh-Hant-TW": "樞紐機場",
+      "en": "Hub Airports"
+    },
+    "layer_wonders": {
+      "zh-Hans": "华夏奇观",
+      "zh-Hant-CN": "華夏奇觀",
+      "zh-Hant-TW": "華夏奇觀",
+      "en": "Wonders"
+    },
+    "layer_roads": {
+      "zh-Hans": "公路干线",
+      "zh-Hant-CN": "公路幹線",
+      "zh-Hant-TW": "公路幹線",
+      "en": "Highways"
+    },
+    "layer_rail": {
+      "zh-Hans": "铁路与高铁",
+      "zh-Hant-CN": "鐵路與高鐵",
+      "zh-Hant-TW": "鐵路與高鐵",
+      "en": "Railways & HSR"
+    },
+    "layer_trade": {
+      "zh-Hans": "区际贸易流",
+      "zh-Hant-CN": "區際貿易流",
+      "zh-Hant-TW": "區域間貿易流",
+      "en": "Inter-regional Trade"
+    },
+    "legend_title": {
+      "zh-Hans": "地表图例",
+      "zh-Hant-CN": "地表圖例",
+      "zh-Hant-TW": "地表圖例",
+      "en": "Land cover"
+    },
+    "cover_forest": {
+      "zh-Hans": "森林",
+      "zh-Hant-CN": "森林",
+      "zh-Hant-TW": "森林",
+      "en": "Forest"
+    },
+    "cover_grass": {
+      "zh-Hans": "草地",
+      "zh-Hant-CN": "草地",
+      "zh-Hant-TW": "草地",
+      "en": "Grassland"
+    },
+    "cover_crop": {
+      "zh-Hans": "耕地",
+      "zh-Hant-CN": "耕地",
+      "zh-Hant-TW": "耕地",
+      "en": "Cropland"
+    },
+    "cover_barren": {
+      "zh-Hans": "裸地",
+      "zh-Hant-CN": "裸地",
+      "zh-Hant-TW": "裸地",
+      "en": "Barren land"
+    },
+    "cover_ice": {
+      "zh-Hans": "冰雪",
+      "zh-Hant-CN": "冰雪",
+      "zh-Hant-TW": "冰雪",
+      "en": "Ice & snow"
+    },
+    "cover_water": {
+      "zh-Hans": "水域",
+      "zh-Hant-CN": "水域",
+      "zh-Hant-TW": "水域",
+      "en": "Water"
+    },
+    "terrain_map": {
+      "zh-Hans": "山川地形图",
+      "zh-Hant-CN": "山川地形圖",
+      "zh-Hant-TW": "山川地形圖",
+      "en": "Terrain map"
+    },
+    "atlas_edition": {
+      "zh-Hans": "自备数据图集",
+      "zh-Hant-CN": "自備資料圖集",
+      "zh-Hant-TW": "自備資料圖集",
+      "en": "Local data atlas"
+    },
+    "atlas_sample": {
+      "zh-Hans": "虚构演示 · 地形、城市与统计",
+      "zh-Hant-CN": "虛構演示 · 地形、城市與統計",
+      "zh-Hant-TW": "虛構示範 · 地形、城市與統計",
+      "en": "Fictional demo · terrain, cities and figures"
+    },
+    "atlas_scale": {
+      "zh-Hans": "{provinces} 个地区 · {cities} 座城市",
+      "zh-Hant-CN": "{provinces} 個地區 · {cities} 座城市",
+      "zh-Hant-TW": "{provinces} 個地區 · {cities} 座城市",
+      "en": "{provinces} regions · {cities} cities"
+    },
+    "map_mode": {
+      "zh-Hans": "{mode} / 25 km 六边形网格",
+      "zh-Hant-CN": "{mode} / 25 km 六邊形網格",
+      "zh-Hant-TW": "{mode} / 25 km 六邊形網格",
+      "en": "{mode} / 25 km hex grid"
+    },
+    "map_mode_sample": {
+      "zh-Hans": "虚构演示",
+      "zh-Hant-CN": "虛構演示",
+      "zh-Hant-TW": "虛構示範",
+      "en": "Fictional demo"
+    },
+    "map_mode_national": {
+      "zh-Hans": "自备数据",
+      "zh-Hant-CN": "自備資料",
+      "zh-Hant-TW": "自備資料",
+      "en": "Local data"
+    },
+    "territory_unavailable": {
+      "zh-Hans": "边界范围见自备数据的来源记录",
+      "zh-Hant-CN": "邊界範圍見自備資料的來源記錄",
+      "zh-Hant-TW": "界線範圍請見自備資料的來源紀錄",
+      "en": "See local source records for boundary coverage"
+    },
+    "panel_close": {
+      "zh-Hans": "关闭面板",
+      "zh-Hant-CN": "關閉面板",
+      "zh-Hant-TW": "關閉面板",
+      "en": "Close panel"
+    },
+    "city_details": {
+      "zh-Hans": "城市详情",
+      "zh-Hant-CN": "城市詳情",
+      "zh-Hant-TW": "城市詳情",
+      "en": "City details"
+    },
+    "province_details": {
+      "zh-Hans": "省级行政区详情",
+      "zh-Hant-CN": "省級行政區詳情",
+      "zh-Hant-TW": "省級行政區詳情",
+      "en": "Province details"
+    },
+    "population": {
+      "zh-Hans": "常住人口",
+      "zh-Hant-CN": "常住人口",
+      "zh-Hant-TW": "常住人口",
+      "en": "Permanent population"
+    },
+    "people_unit": {
+      "zh-Hans": "人",
+      "zh-Hant-CN": "人",
+      "zh-Hant-TW": "人",
+      "en": "people"
+    },
+    "age_structure": {
+      "zh-Hans": "人口年龄结构",
+      "zh-Hant-CN": "人口年齡結構",
+      "zh-Hant-TW": "人口年齡結構",
+      "en": "Age profile"
+    },
+    "city_yields": {
+      "zh-Hans": "城市产出",
+      "zh-Hant-CN": "城市產出",
+      "zh-Hant-TW": "城市產出",
+      "en": "City yields"
+    },
+    "province_yields": {
+      "zh-Hans": "省级产出",
+      "zh-Hant-CN": "省級產出",
+      "zh-Hant-TW": "省級產出",
+      "en": "Provincial yields"
+    },
+    "specialized_districts": {
+      "zh-Hans": "专业功能区",
+      "zh-Hant-CN": "專業功能區",
+      "zh-Hant-TW": "專業功能區",
+      "en": "Specialized districts"
+    },
+    "no_data": {
+      "zh-Hans": "暂无数据",
+      "zh-Hant-CN": "暫無數據",
+      "zh-Hant-TW": "暫無資料",
+      "en": "No Published Data"
+    },
+    "no_districts": {
+      "zh-Hans": "已核算指标中无达标功能区",
+      "zh-Hant-CN": "已核算指標中無達標功能區",
+      "zh-Hant-TW": "已核算指標中無達標功能區",
+      "en": "No qualifying districts in the available indicators"
+    },
+    "data_notes": {
+      "zh-Hans": "城市数据说明",
+      "zh-Hant-CN": "城市數據說明",
+      "zh-Hant-TW": "城市資料說明",
+      "en": "Data notes"
+    },
+    "province_rank": {
+      "zh-Hans": "全国 34 个省级行政区排名",
+      "zh-Hant-CN": "全國 34 個省級行政區排名",
+      "zh-Hant-TW": "全國 34 個省級行政區排名",
+      "en": "Rank among 34 provincial-level divisions"
+    },
+    "top_cities": {
+      "zh-Hans": "下辖城市排行",
+      "zh-Hant-CN": "下轄城市排行",
+      "zh-Hant-TW": "轄下城市排行",
+      "en": "Cities in this province"
+    },
+    "rank": {
+      "zh-Hans": "排名",
+      "zh-Hant-CN": "排名",
+      "zh-Hant-TW": "排名",
+      "en": "Rank"
+    },
+    "yield_national": {
+      "zh-Hans": "全国总量",
+      "zh-Hant-CN": "全國總量",
+      "zh-Hant-TW": "全國總量",
+      "en": "National total"
+    },
+    "yield_ranking": {
+      "zh-Hans": "产出排行",
+      "zh-Hant-CN": "產出排行",
+      "zh-Hant-TW": "產出排行",
+      "en": "Yield ranking"
+    },
+    "search_none": {
+      "zh-Hans": "未找到城市",
+      "zh-Hant-CN": "未找到城市",
+      "zh-Hant-TW": "找不到城市",
+      "en": "No cities found"
+    },
+    "advisors": {
+      "zh-Hans": "政务顾问",
+      "zh-Hant-CN": "政務顧問",
+      "zh-Hant-TW": "政務顧問",
+      "en": "Advisors"
+    },
+    "advisor_trade": {
+      "zh-Hans": "区际贸易",
+      "zh-Hant-CN": "區際貿易",
+      "zh-Hant-TW": "區域間貿易",
+      "en": "Inter-regional trade"
+    },
+    "advisor_disasters": {
+      "zh-Hans": "历史灾害",
+      "zh-Hant-CN": "歷史災害",
+      "zh-Hant-TW": "歷史災害",
+      "en": "Historical disasters"
+    },
+    "trade_flows": {
+      "zh-Hans": "CEADs 2017 区域投入产出流",
+      "zh-Hant-CN": "CEADs 2017 區域投入產出流",
+      "zh-Hant-TW": "CEADs 2017 區域投入產出流",
+      "en": "CEADs 2017 inter-regional input-output flows"
+    },
+    "trade_sectors": {
+      "zh-Hans": "42 部门",
+      "zh-Hant-CN": "42 部門",
+      "zh-Hant-TW": "42 部門",
+      "en": "42 sectors"
+    },
+    "disaster_records": {
+      "zh-Hans": "USGS 历史地震记录",
+      "zh-Hant-CN": "USGS 歷史地震記錄",
+      "zh-Hant-TW": "USGS 歷史地震記錄",
+      "en": "USGS historical earthquake records"
+    },
+    "disaster_count": {
+      "zh-Hans": "{count} 条记录",
+      "zh-Hant-CN": "{count} 條記錄",
+      "zh-Hant-TW": "{count} 筆記錄",
+      "en": "{count} records"
+    },
+    "date": {
+      "zh-Hans": "日期",
+      "zh-Hant-CN": "日期",
+      "zh-Hant-TW": "日期",
+      "en": "Date"
+    },
+    "event": {
+      "zh-Hans": "事件",
+      "zh-Hant-CN": "事件",
+      "zh-Hant-TW": "事件",
+      "en": "Event"
+    },
+    "magnitude": {
+      "zh-Hans": "震级",
+      "zh-Hant-CN": "震級",
+      "zh-Hant-TW": "規模",
+      "en": "Magnitude"
+    },
+    "province": {
+      "zh-Hans": "省级行政区",
+      "zh-Hant-CN": "省級行政區",
+      "zh-Hant-TW": "省級行政區",
+      "en": "Province"
+    },
+    "minimap": {
+      "zh-Hans": "地图缩略图",
+      "zh-Hant-CN": "地圖縮略圖",
+      "zh-Hant-TW": "地圖縮圖",
+      "en": "Map overview"
+    },
+    "minimap_toggle": {
+      "zh-Hans": "折叠或展开缩略图",
+      "zh-Hant-CN": "摺疊或展開縮略圖",
+      "zh-Hant-TW": "收合或展開縮圖",
+      "en": "Collapse or expand map overview"
+    },
+    "share_url": {
+      "zh-Hans": "复制链接",
+      "zh-Hant-CN": "複製鏈接",
+      "zh-Hant-TW": "複製連結",
+      "en": "Copy link"
+    },
+    "share_image": {
+      "zh-Hans": "导出地图快照",
+      "zh-Hant-CN": "導出地圖快照",
+      "zh-Hant-TW": "匯出地圖快照",
+      "en": "Export map snapshot"
+    },
+    "snapshot_done": {
+      "zh-Hans": "地图快照已导出",
+      "zh-Hant-CN": "地圖快照已導出",
+      "zh-Hant-TW": "地圖快照已匯出",
+      "en": "Map snapshot exported"
+    },
+    "almanac_title": {
+      "zh-Hans": "国情典籍与数据溯源志",
+      "zh-Hant-CN": "國情典籍與數據溯源誌",
+      "zh-Hant-TW": "國情典籍與資料溯源誌",
+      "en": "Almanac & Provenance"
+    },
+    "source_count": {
+      "zh-Hans": "记录 {count} 项数据来源。",
+      "zh-Hant-CN": "記錄 {count} 項數據來源。",
+      "zh-Hant-TW": "記錄 {count} 項資料來源。",
+      "en": "{count} data sources documented."
+    },
+    "scale_bar": {
+      "zh-Hans": "{value} km",
+      "zh-Hant-CN": "{value} km",
+      "zh-Hant-TW": "{value} km",
+      "en": "{value} km"
+    },
+    "filter_heading": {
+      "zh-Hans": "数据视角",
+      "zh-Hant-CN": "數據視角",
+      "zh-Hant-TW": "資料視角",
+      "en": "Data lenses"
+    },
+    "explorer_heading": {
+      "zh-Hans": "制图官探索器",
+      "zh-Hant-CN": "製圖官探索器",
+      "zh-Hant-TW": "製圖官探索器",
+      "en": "Cartographer's Explorer"
+    },
+    "almanac_heading": {
+      "zh-Hans": "国情典籍",
+      "zh-Hant-CN": "國情典籍",
+      "zh-Hant-TW": "國情典籍",
+      "en": "Almanac & Provenance"
+    },
+    "map_tools": {
+      "zh-Hans": "地图工具",
+      "zh-Hant-CN": "地圖工具",
+      "zh-Hant-TW": "地圖工具",
+      "en": "Map tools"
+    },
+    "range_meta": {
+      "zh-Hans": "有值 {valid} 格 · 缺值 {missing} 格",
+      "zh-Hant-CN": "有值 {valid} 格 · 缺值 {missing} 格",
+      "zh-Hant-TW": "有值 {valid} 格 · 缺值 {missing} 格",
+      "en": "{valid} cells with values · {missing} missing"
+    },
+    "histogram_label": {
+      "zh-Hans": "有值陆地格频数，40 个区间",
+      "zh-Hant-CN": "有值陸地格頻數，40 個區間",
+      "zh-Hant-TW": "有值陸地格頻數，40 個區間",
+      "en": "Land cell frequency, 40 bins"
+    },
+    "clear_range": {
+      "zh-Hans": "清除范围",
+      "zh-Hant-CN": "清除範圍",
+      "zh-Hant-TW": "清除範圍",
+      "en": "Clear range"
+    },
+    "range_to": {
+      "zh-Hans": "至",
+      "zh-Hant-CN": "至",
+      "zh-Hant-TW": "至",
+      "en": "to"
+    },
+    "lens_note": {
+      "zh-Hans": "指标来源与口径",
+      "zh-Hant-CN": "指標來源與口徑",
+      "zh-Hant-TW": "指標來源與口徑說明",
+      "en": "Scope & Caveats"
+    },
+    "source_files": {
+      "zh-Hans": "份原始文件",
+      "zh-Hant-CN": "份原始文件",
+      "zh-Hant-TW": "份原始檔案",
+      "en": "source files"
+    },
+    "bytes": {
+      "zh-Hans": "字节",
+      "zh-Hant-CN": "字節",
+      "zh-Hant-TW": "位元組",
+      "en": "bytes"
+    },
+    "elevation": {
+      "zh-Hans": "海拔",
+      "zh-Hant-CN": "海拔",
+      "zh-Hant-TW": "海拔",
+      "en": "Elevation"
+    },
+    "scatter_plot": {
+      "zh-Hans": "城市散点图",
+      "zh-Hant-CN": "城市散點圖",
+      "zh-Hant-TW": "城市散佈圖",
+      "en": "City scatter plot"
+    },
+    "axis_x": {
+      "zh-Hans": "横轴",
+      "zh-Hant-CN": "橫軸",
+      "zh-Hant-TW": "橫軸",
+      "en": "X axis"
+    },
+    "axis_y": {
+      "zh-Hans": "纵轴",
+      "zh-Hant-CN": "縱軸",
+      "zh-Hant-TW": "縱軸",
+      "en": "Y axis"
+    },
+    "city_label": {
+      "zh-Hans": "城市",
+      "zh-Hant-CN": "城市",
+      "zh-Hant-TW": "城市",
+      "en": "City"
+    },
+    "scatter_caption": {
+      "zh-Hans": "{units} 个行政单元 · {points} 个双轴有值样点",
+      "zh-Hant-CN": "{units} 個行政單元 · {points} 個雙軸有值樣點",
+      "zh-Hant-TW": "{units} 個行政單元 · {points} 個雙軸有值樣點",
+      "en": "{points} plotted units across {units} administrative divisions"
+    },
+    "avg_education": {
+      "zh-Hans": "平均受教育年限",
+      "zh-Hant-CN": "平均受教育年限",
+      "zh-Hant-TW": "平均受教育年限",
+      "en": "Average years of schooling"
+    },
+    "urbanization": {
+      "zh-Hans": "城镇化率",
+      "zh-Hant-CN": "城鎮化率",
+      "zh-Hant-TW": "都市化率",
+      "en": "Urbanization rate"
+    },
+    "elderly_share": {
+      "zh-Hans": "65 岁及以上人口占比",
+      "zh-Hant-CN": "65 歲及以上人口佔比",
+      "zh-Hant-TW": "65 歲及以上人口占比",
+      "en": "Population aged 65 and over"
+    },
+    "annual_temp": {
+      "zh-Hans": "年均温",
+      "zh-Hant-CN": "年均溫",
+      "zh-Hant-TW": "年均溫",
+      "en": "Mean annual temperature"
+    },
+    "annual_precip": {
+      "zh-Hans": "年降水量",
+      "zh-Hant-CN": "年降水量",
+      "zh-Hant-TW": "年降水量",
+      "en": "Annual precipitation"
+    },
+    "districts": {
+      "zh-Hans": "个",
+      "zh-Hant-CN": "個",
+      "zh-Hant-TW": "個",
+      "en": "units"
+    },
+    "years": {
+      "zh-Hans": "年",
+      "zh-Hant-CN": "年",
+      "zh-Hant-TW": "年",
+      "en": "years"
+    },
+    "province_indicators": {
+      "zh-Hans": "人口与气候指标",
+      "zh-Hant-CN": "人口與氣候指標",
+      "zh-Hant-TW": "人口與氣候指標",
+      "en": "Population & climate indicators"
+    },
+    "map_canvas": {
+      "zh-Hans": "交互地图",
+      "zh-Hant-CN": "交互地圖",
+      "zh-Hant-TW": "互動地圖",
+      "en": "Interactive map"
+    }
+  }
+}
