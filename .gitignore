@@ -4,6 +4,7 @@
 /dist/
 /dist-m2/
 /screenshots*/
+/.atlas-cache/
 __pycache__/
 .env
 .env.*

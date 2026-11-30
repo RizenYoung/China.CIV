@@ -6,7 +6,7 @@ export class Explorer {
     const {columns,rows,fields}=app.data.prefectures;
     this.fields=fields.filter(f=>['int','float','pct','cny','years','minutes'].includes(f.format)&&f.key!=='cell');
     this.rows=rows.map(row=>Object.fromEntries(columns.map((key,i)=>[key,row[i]])));
-    this.sort='population';this.dir=-1;this.x='population';this.y='gdp';
+    this.sort='population';this.dir=-1;this.x='population';this.y=app.dataLoader.isPublicAtlas?'elevation':'gdp';
     document.querySelector('#btn-close-explorer').onclick=()=>this.hide();
   }
   show(){

@@ -1,11 +1,13 @@
 /**
- * 数据加载器。默认读取随站点分发的虚构示例，也支持从指定目录加载独立数据文件。
+ * 数据加载器。默认读取随站点分发的全国图，也支持示例和自备数据。
  */
 
 export class DataLoader {
   constructor() {
     this.data = null;
-    this.isDevMode = this.detectDevMode();
+    this.isPublicAtlas = document.documentElement.dataset.defaultSource === 'atlas' &&
+      !new URLSearchParams(location.search).has('dataPath');
+    this.isDevMode = !this.isPublicAtlas && this.detectDevMode();
     this.dataPath = this.getDataPath();
   }
 
@@ -47,6 +49,7 @@ export class DataLoader {
    * 主加载函数
    */
   async load() {
+    if (this.isPublicAtlas) return this.loadAtlas();
     console.log(`[DataLoader] Loading in ${this.isDevMode ? 'DEV' : 'PROD'} mode from: ${this.dataPath}`);
 
     if (this.isDevMode) {
@@ -54,6 +57,16 @@ export class DataLoader {
     } else {
       return await this.loadProduction();
     }
+  }
+
+  async loadAtlas() {
+    const [atlas, wonders] = await Promise.all(['atlas', 'wonders'].map(async name => {
+      const response = await fetch(`./atlas/${name}.json`);
+      if (!response.ok) throw new Error(`Atlas file ${name}: HTTP ${response.status}`);
+      return response.json();
+    }));
+    this.data = { ...atlas, wonders, citizens: null, districts: null, trade: null };
+    return this.data;
   }
 
   /**

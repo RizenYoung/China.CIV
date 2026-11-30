@@ -14,9 +14,9 @@ export async function createSnapshot(app) {
   ctx.font = '14px "Segoe UI", "Microsoft YaHei", sans-serif';
   ctx.fillStyle = '#d8d9c8';
   ctx.fillText(document.querySelector('#map-title').textContent, 40, 68);
-  if(app.dataLoader.isDevMode||app.renderer.territorialGeometryAvailable){
+  if(app.dataLoader.isPublicAtlas||app.dataLoader.isDevMode||app.renderer.territorialGeometryAvailable){
     ctx.textAlign='right';
-    ctx.fillText(t(app.dataLoader.isDevMode?'atlas_sample':'territory_local'),1160,68);
+    ctx.fillText(t(app.dataLoader.isPublicAtlas?'atlas_public_boundary':app.dataLoader.isDevMode?'atlas_sample':'territory_local'),1160,68);
     ctx.textAlign='left';
   }
   const image = await createImageBitmap(app.canvas);

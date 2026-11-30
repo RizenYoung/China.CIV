@@ -1,0 +1,277 @@
+[
+  {
+    "id": "natural_earth",
+    "title": "Natural Earth ??????????????",
+    "title_en": "Natural Earth China view, geography and historical city estimates",
+    "publisher": "Natural Earth contributors",
+    "license": "Public domain. https://www.naturalearthdata.com/about/terms-of-use/",
+    "description": "???????????????????? POP_MAX ????????????????",
+    "used_for": "???????????????????????",
+    "vintage": "ca96624a56bd078437bca8184e78163e5039ad19",
+    "homepage": "https://www.naturalearthdata.com/",
+    "files": [
+      {
+        "file": "ne_10m_admin_0_countries_chn.geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries_chn.geojson",
+        "retrieved": "2026-11-30",
+        "bytes": 13205107,
+        "sha256": "a13bf5f310fde87bc0a5f994f8ce9bd706cc198d8ee37d221e61c2546b945372"
+      },
+      {
+        "file": "ne_10m_admin_1_states_provinces.geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_1_states_provinces.geojson",
+        "retrieved": "2026-11-30",
+        "bytes": 40726851,
+        "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+      },
+      {
+        "file": "ne_10m_populated_places.geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_populated_places.geojson",
+        "retrieved": "2026-11-30",
+        "bytes": 19359003,
+        "sha256": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+      },
+      {
+        "file": "ne_50m_land.geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_land.geojson",
+        "retrieved": "2026-11-30",
+        "bytes": 1636166,
+        "sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b"
+      },
+      {
+        "file": "ne_50m_lakes.geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_lakes.geojson",
+        "retrieved": "2026-11-30",
+        "bytes": 876018,
+        "sha256": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52"
+      },
+      {
+        "file": "ne_50m_rivers_lake_centerlines.geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_rivers_lake_centerlines.geojson",
+        "retrieved": "2026-11-30",
+        "bytes": 827318,
+        "sha256": "f286e0ce978fde999ca2d7a78c764be08542e19b63cded52b05c12d5173ccc51"
+      },
+      {
+        "file": "ne_10m_airports.geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_airports.geojson",
+        "retrieved": "2026-11-30",
+        "bytes": 1217477,
+        "sha256": "28892a892f670f1cf654c62253c6169fdc2504b92c956addb4ac8224f50cebe0"
+      },
+      {
+        "file": "ne_10m_ports.geojson",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_ports.geojson",
+        "retrieved": "2026-11-30",
+        "bytes": 279075,
+        "sha256": "c5a5028f5187a5e1b9fe7f0fab99804a8be7482099a2365d404fb7e9dd6b5457"
+      },
+      {
+        "file": "roads.zip",
+        "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_roads.zip",
+        "retrieved": "2026-11-28",
+        "bytes": 9075919,
+        "sha256": "880b235383a1e1ccf33f4ea6f82b6755a2ffbce07e3974e412b43e88fe954ae9"
+      },
+      {
+        "file": "railways.zip",
+        "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_railroads.zip",
+        "retrieved": "2026-11-28",
+        "bytes": 15116579,
+        "sha256": "0bce64d1bb7ce1178810f0a341322b0459acb0689a61016259ef38f75abed0a4"
+      }
+    ]
+  },
+  {
+    "id": "etopo",
+    "title": "ETOPO1 全球地形与水深",
+    "publisher": "NOAA NCEI / NOAA CoastWatch ERDDAP",
+    "license": "NOAA ETOPO1 public-domain relief model; cite Amante and Eakins (2009).",
+    "description": "ETOPO1 2009?1 ????????????????????",
+    "used_for": "平均高程、最高采样高程、起伏、水深",
+    "vintage": "ETOPO1 2009",
+    "homepage": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc",
+    "files": [
+      {
+        "file": "etopo_-5.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(-5):1:(0)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "41471a72180f98270ecadd18ec74f875c11b5e6c16f1fb677c445562e7a96897"
+      },
+      {
+        "file": "etopo_0.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(0):1:(5)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "cb49b3c10ff1da60c6d9c4e760c5c76ffbde9a26eab908f7aeb57144f69cedb8"
+      },
+      {
+        "file": "etopo_5.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(5):1:(10)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "f3877e7cdb870024dd3d4c2cf03e505de803c62769dc214a12f4343258018e9f"
+      },
+      {
+        "file": "etopo_10.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(10):1:(15)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "fb7f306ce63ea9ddea9853b6e371f4bee58c3138f8de2c7488d3ffe75abe2f42"
+      },
+      {
+        "file": "etopo_15.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(15):1:(20)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "8b315d72ac75041ed1d9e07a9c4074e7927fcd5886c6e7f9dc3d8a0dac6870e9"
+      },
+      {
+        "file": "etopo_20.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(20):1:(25)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "9f0f917bcd05fe846342bc42c2204bc87da3f24864d2922471640cef7d68baa9"
+      },
+      {
+        "file": "etopo_25.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(25):1:(30)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "8b84899c3c0dc6cbdd7ed7c9b57442d202eb32ceb9a5a0594037a58685f942cd"
+      },
+      {
+        "file": "etopo_30.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(30):1:(35)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "605206babf0c16e84bd0c557d54216e726c11992ce58f65f07a296f3d371b73a"
+      },
+      {
+        "file": "etopo_35.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(35):1:(40)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "a5c3922b3885b96c0e660c38c616db7141917dd22ec1ec212dfdba07bcfe35dd"
+      },
+      {
+        "file": "etopo_40.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(40):1:(45)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "ef9a34414e0fdf2deb9b2c6f9a90d3c0b9703ea31c5e5608ac33e9c6b0f17b49"
+      },
+      {
+        "file": "etopo_45.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(45):1:(50)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "7a807ca2d86cd2bcb62753b29538a9d96fb2ff9074018f9263ba81a0e8c7e442"
+      },
+      {
+        "file": "etopo_50.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(50):1:(55)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "c8fc146262d6596ee7a47abac24136657ad44aa2baa3cc056e80af067ae2c86c"
+      },
+      {
+        "file": "etopo_55.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(55):1:(60)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "8df047748a79dced1d1f380ebb205206b09c5b160628a13e29e83c11f51f9d53"
+      },
+      {
+        "file": "etopo_60.nc",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.nc?altitude%5B(60):1:(65)%5D%5B(45):1:(165)%5D",
+        "retrieved": "2026-11-27",
+        "bytes": 4399392,
+        "sha256": "0a47f69a843d763a4d1f807e84d0c397b26252c6bc674595fedb9a637cc51bf5"
+      }
+    ],
+    "title_en": "NOAA ETOPO1 global relief"
+  },
+  {
+    "id": "wri",
+    "title": "Global Power Plant Database",
+    "publisher": "World Resources Institute 与合作机构",
+    "license": "CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+    "description": "WRI ??????v1.3.0?????????? 500 MW?????????????",
+    "used_for": "资源点、收录点装机统计",
+    "vintage": "v1.3.0 (2021)",
+    "homepage": "https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv",
+    "files": [
+      {
+        "file": "plants.csv",
+        "url": "https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv",
+        "retrieved": "2026-11-27",
+        "bytes": 11973385,
+        "sha256": "4b1f93e0fd93664f18684d9b05d0a52ed9658c6a8cf0d21ff2520791379ba7fc"
+      }
+    ],
+    "title_en": "Global Power Plant Database"
+  },
+  {
+    "id": "unesco",
+    "title": "世界遗产名录 WHC001",
+    "publisher": "UNESCO World Heritage Centre",
+    "license": "CC BY-SA 4.0 for adapted WHC001 records. https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "UNESCO WHC001????? ISO CN ???????????????????",
+    "used_for": "遗产代表点及收录顺序",
+    "vintage": "WHC001 下载快照",
+    "homepage": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/records",
+    "files": [
+      {
+        "file": "heritage.json",
+        "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/records?where=iso_codes%3D%27CN%27&limit=100&select=id_no%2Cname_zh%2Cname_en%2Cdate_inscribed%2Ccategory%2Ccoordinates%2Ccriteria_txt%2Cgeo_point_2d",
+        "retrieved": "2026-11-27",
+        "bytes": 31776,
+        "sha256": "3aa9f1c3777a9f2c67fa9febd044e0cc471670abf1180a0c80b64de210e409ee"
+      }
+    ],
+    "title_en": "World Heritage List WHC001"
+  },
+  {
+    "id": "usgs",
+    "title": "USGS ??????",
+    "title_en": "USGS historical earthquakes",
+    "publisher": "USGS ComCat and contributing networks",
+    "license": "U.S. public domain (USGS data). https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "description": "USGS ComCat?1970?2020 ?????? 6?",
+    "used_for": "????????",
+    "vintage": "1970?2020 UTC",
+    "homepage": "https://earthquake.usgs.gov/data/comcat/",
+    "files": [
+      {
+        "file": "quakes.geojson",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=1970-01-01&endtime=2020-12-31T23%3A59%3A59.999&minlatitude=15&maxlatitude=55&minlongitude=73&maxlongitude=136&minmagnitude=6&eventtype=earthquake&orderby=time-asc",
+        "retrieved": "2026-11-28",
+        "bytes": 366042,
+        "sha256": "c822b9ad37a0e986cbff04cdfbcdd46ce04d1adee526112883227a8f97e99150"
+      }
+    ]
+  },
+  {
+    "id": "hilda",
+    "title": "HILDA+ 2019 ????",
+    "publisher": "Winkler、Fuchs、Rounsevell、Herold / PANGAEA",
+    "license": "CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+    "description": "Winkler, Fuchs, Rounsevell and Herold (2021), 2019 land-use states. Sampled, reclassified and aggregated; grass and shrub are combined.",
+    "used_for": "牧场/放牧地分类",
+    "vintage": "HILDA+ v1.0, 2019",
+    "homepage": "https://doi.org/10.1594/PANGAEA.921846",
+    "files": [
+      {
+        "file": "hilda2019.ziprange",
+        "url": "https://download.pangaea.de/dataset/921846/files/hildap_vGLOB-1.0_geotiff.zip",
+        "retrieved": "2026-11-27",
+        "bytes": 20645733,
+        "sha256": "1416a130068226afd388fa8c64a64c39b7a49749a2ec1368eef5643fd0f28621",
+        "range": "bytes=2382833849-2403479581"
+      }
+    ],
+    "title_en": "HILDA+ 2019 land use"
+  }
+]

@@ -4,12 +4,16 @@
 
 China.CIV is an interactive map drawn in the style of a strategy game. Pan and
 zoom, switch map layers, search for a city, and open its details. You can compare
-population and economic output on heatmaps, then explore the same figures in a
-table and scatter plot.
+historical metro population estimates and elevation on heatmaps, then explore
+them in a table and scatter plot. Map layers show roads, railways, ports,
+airports, power plants, and World Heritage sites. The advisors panel lists
+historical earthquakes.
 
-**The public demo currently contains 3 fictional regions, 4 fictional cities,
-and 468 hexes.** The terrain, names, population, and output figures are generated
-for the demo.
+**The public site opens on a nationwide map of China with 34 provincial-level
+units and 427 selected cities and towns.** Its Natural Earth China worldview
+includes Taiwan, Hong Kong, Macao, Hainan, and the South China Sea islands in
+that source. The map displays its source and approval status. GDP, age
+profiles, and other missing measures are left blank. [Coverage and sources](DATA_SOURCES.md)
 
 [Open the map](https://rizenyoung.github.io/China.CIV/)
 
@@ -23,13 +27,8 @@ data directly. Python is the only tool needed, and there is no build step.
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-To regenerate the [demo data](sample/atlas.json) with the Python standard
-library, run these commands from the same directory.
-
-```sh
-python scripts/generate_sample.py
-git diff --exit-code -- sample/atlas.json
-```
+The [data notes](DATA_SOURCES.md) explain how to rebuild the nationwide atlas.
+The fictional test fixture can still be opened locally with `?dataPath=fixtures`.
 
 ## Load your own data
 

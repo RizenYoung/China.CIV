@@ -1,4 +1,11 @@
 export const M2_3C_MESSAGES = Object.freeze({
+  atlas_public: { 'zh-Hans':'中国全国图 · Natural Earth 中国视角', 'zh-Hant-CN':'中國全國圖 · Natural Earth 中國視角', 'zh-Hant-TW':'中國全國圖 · Natural Earth 中國視角', en:'China atlas · Natural Earth China worldview' },
+  atlas_public_short: { 'zh-Hans':'公开全国图', 'zh-Hant-CN':'公開全國圖', 'zh-Hant-TW':'公開全國圖', en:'Public China atlas' },
+  atlas_public_boundary: { 'zh-Hans':'Natural Earth 中国视角 · 非官方审图版', 'zh-Hant-CN':'Natural Earth 中國視角 · 非官方審圖版', 'zh-Hant-TW':'Natural Earth 中國視角 · 非官方審圖版', en:'Natural Earth China view · without official map approval' },
+  atlas_metro_population: { 'zh-Hans':'历史都市区人口估计', 'zh-Hant-CN':'歷史都會區人口估計', 'zh-Hant-TW':'歷史都會區人口估計', en:'Historical metro population estimate' },
+  public_grass_shrub: { 'zh-Hans':'草地与灌丛', 'zh-Hant-CN':'草地與灌叢', 'zh-Hant-TW':'草地與灌叢', en:'Grassland and shrubland' },
+  public_pasture: { 'zh-Hans':'牧场', 'zh-Hant-CN':'牧場', 'zh-Hant-TW':'牧場', en:'Pasture' },
+  public_urban: { 'zh-Hans':'城镇', 'zh-Hant-CN':'城鎮', 'zh-Hant-TW':'城鎮', en:'Built-up land' },
   rail_unclassified:{'zh-Hans':'铁路（未分级）','zh-Hant-CN':'鐵路（未分級）','zh-Hant-TW':'鐵路（未分級）',en:'Railways (unclassified)'},
   climate_source:{'zh-Hans':'高分辨率陆地气候常年值','zh-Hant-CN':'高解析度陸地氣候常年值','zh-Hant-TW':'高解析度陸地氣候常年值',en:'CHELSA climate normals'},
   quake_source:{'zh-Hans':'美国地质调查局历史地震目录','zh-Hant-CN':'美國地質調查局歷史地震目錄','zh-Hant-TW':'美國地質調查局歷史地震目錄',en:'USGS earthquake catalogue'},

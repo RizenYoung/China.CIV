@@ -49,6 +49,9 @@ export class ChinaCivApp {
   fit(){
     const g=this.hexGrid,c=this.camera;
     const xs=[],ys=[];for(const i of this.renderer.land){const p=g.center(i);xs.push(p.x);ys.push(p.y);}
+    for(const ring of this.data.world.public_boundaries?.land_rings||[]){
+      for(let i=0;i<ring.length;i+=2){xs.push(ring[i]);ys.push(ring[i+1]);}
+    }
     if(this.renderer.territorialGeometryAvailable)for(const line of this.data.world.territorial_features.dash_lines){
       for(let i=0;i<line.length;i+=2){xs.push(line[i]);ys.push(line[i+1]);}
     }
@@ -92,7 +95,7 @@ export class ChinaCivApp {
     document.title=t('app_title');
     $('brand-short').textContent=t('brand_short');
     $('year-prefix').textContent=t('stat_year_prefix');
-    $('turn-info').hidden=dataLoader.isDevMode;
+    $('turn-info').hidden=dataLoader.isDevMode||dataLoader.isPublicAtlas;
     $('compass-north').textContent=t('compass_north');
     $('map').setAttribute('aria-label',t('map_canvas'));
     $('btn-lenses').textContent=`◈　${t('filter_heading')}`;
@@ -112,11 +115,11 @@ export class ChinaCivApp {
     $('btn-close-almanac').setAttribute('aria-label',t('panel_close'));
     $('btn-close-almanac').parentElement.querySelector('h2').textContent=t('almanac_title');
     $('atlas-heading').querySelector('h1').textContent=this.world.currentLens?localized(this.world.currentLens,'name'):t('terrain_map');
-    $('atlas-edition').textContent=dataLoader.isDevMode?t('atlas_sample'):t('atlas_edition');
+    $('atlas-edition').textContent=t(dataLoader.isPublicAtlas?'atlas_public':dataLoader.isDevMode?'atlas_sample':'atlas_edition');
     $('atlas-scale-info').textContent=t('atlas_scale',{provinces:this.data.provinces.length,cities:this.data.cities.length});
-    $('map-mode').textContent=t('map_mode',{mode:t(dataLoader.isDevMode?'map_mode_sample':'map_mode_national')});
+    $('map-mode').textContent=t('map_mode',{mode:t(dataLoader.isPublicAtlas?'atlas_public_short':dataLoader.isDevMode?'map_mode_sample':'map_mode_national')});
     const local=this.renderer.territorialGeometryAvailable;
-    $('territory-status').textContent=dataLoader.isDevMode?'':t(local?'territory_local':'territory_unavailable');
+    $('territory-status').textContent=dataLoader.isDevMode?'':t(dataLoader.isPublicAtlas?'atlas_public_boundary':local?'territory_local':'territory_unavailable');
     $('territory-status').title=local?Object.values(this.data.world.territorial_features.i18n_labels)
       .map(row=>row[this.locale]).join(' · '):$('territory-status').textContent;
     $('legend').querySelector('h3').textContent=t('legend_title');
@@ -143,6 +146,16 @@ export class ChinaCivApp {
     const entries=$('legend-entries');
     if(!lens){
       $('legend').querySelector('h3').textContent=t('legend_title');
+      if(dataLoader.isPublicAtlas){
+        const legend=[[3,'cover_forest'],[5,'public_grass_shrub'],[6,'public_pasture'],
+          [7,'cover_crop'],[9,'public_urban'],[10,'cover_barren'],[0,'no_data']];
+        entries.replaceChildren(...legend.map(([id,key])=>{
+          const item=document.createElement('span'),chip=document.createElement('i');
+          chip.style.background=this.data.world.tables.cover[id].color;
+          item.append(chip,t(key));return item;
+        }));
+        return;
+      }
       const landNames=['cover_forest','cover_grass','cover_crop','cover_barren','cover_ice','cover_water'];
       const landIds=[2,5,7,10,11,0,8,9];entries.replaceChildren();
       landIds.forEach((id,index)=>{

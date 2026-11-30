@@ -218,7 +218,13 @@ export class MapRenderer {
     stroke('coast','rgba(153,207,205,.38)',4.2);
     drawCoastFoam(ctx,this);
     if(this.layers.borders){stroke('city','rgba(65,56,40,.46)',.65);stroke('province','#c9a45c',1.18);}
-    stroke('country',GOLD,1.65);
+    const boundaries=this.data.world.public_boundaries;
+    if(boundaries){
+      ctx.strokeStyle='rgba(160,171,158,.47)';ctx.lineWidth=.8/c.scale;
+      for(const route of boundaries.neighbors) line(ctx,route);
+      ctx.strokeStyle=GOLD;ctx.lineWidth=1.2/c.scale;
+      for(const ring of boundaries.land_rings) line(ctx,ring);
+    }else stroke('country',GOLD,1.65);
   }
   drawTerritorialFeatures(ctx) {
     if(!this.territorialGeometryAvailable)return;
@@ -342,7 +348,17 @@ export class MapRenderer {
     if(this.hoveredCell>=0) {const {x,y}=this.hexGrid.center(this.hoveredCell);hex(ctx,x,y,this.hexGrid.radius);ctx.strokeStyle='#fff2bc';ctx.lineWidth=1.7/c.scale;ctx.stroke();}
     this.screen(ctx);
     this.banners=planBanners(ctx,this,this.reserved);
-    if(this.layers.labels) this.drawLabels(ctx,[...this.banners,...this.reserved]);
+    if(this.layers.labels){
+      const occupied=[...this.banners,...this.reserved];
+      this.drawLabels(ctx,occupied);
+      ctx.font='11px sans-serif';ctx.fillStyle='#acb7ad';ctx.textAlign='center';
+      for(const label of this.data.world.public_boundaries?.labels||[]){
+        const [x,y]=this.camera.toScreen(label.x,label.y),name=localized(label);
+        const w=ctx.measureText(name).width;
+        if(x>w/2&&x<this.camera.w-w/2&&y>12&&y<this.camera.h&&
+           !occupied.some(r=>overlaps({x:x-w/2,y:y-10,w,h:12},r))) ctx.fillText(name,x,y);
+      }
+    }
     drawBanners(ctx,this.banners);
     this.app?.api?.drawOverlays(ctx);
   }

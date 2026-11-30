@@ -49,6 +49,15 @@ export class Minimap {
       ctx.fillRect(x * sx, y * sy, Math.max(1, hexGrid.W * sx), Math.max(1, hexGrid.H * sy));
     }
     const features = data.world.territorial_features || {};
+    const rings = data.world.public_boundaries?.land_rings || [];
+    if (rings.length) {
+      ctx.strokeStyle='#ecd08e';ctx.lineWidth=.65;
+      for(const ring of rings){
+        ctx.beginPath();ctx.moveTo(ring[0]*sx,ring[1]*sy);
+        for(let i=2;i<ring.length;i+=2)ctx.lineTo(ring[i]*sx,ring[i+1]*sy);
+        ctx.stroke();
+      }
+    }
     if (this.app.renderer.territorialGeometryAvailable) {
       ctx.strokeStyle='#ecd08e';ctx.lineWidth=1;
       if(this.app.renderer.layers.dashes)for(const segment of features.dash_lines){
