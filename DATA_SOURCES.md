@@ -35,10 +35,12 @@ Zooming in reveals the physical land outline for Huangwei Yu. It uses the single
 
 - **Zheng et al. / CEADs**, China provincial multiregional input-output database, CC BY 4.0. This atlas aggregates the 2017 workbook's domestic intermediate-use matrix into 12 directed flows between four regions. The workbook covers 31 provincial-level units and 42 sectors. Arrows represent modelled spending in current CNY, with services included and imports, final demand and within-region transactions excluded. [Dataset](https://doi.org/10.5281/zenodo.5079345) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-公开版使用城市代表格。地级行政区全域边界、同口径 GDP、人口普查年龄结构与专业区暂无可发布的完整联接。对应统计保持缺值。本地导入继续支持这些字段与可选图层。
+- **国家统计局**第七次全国人口普查及《中国统计年鉴 2021》。省级热力图按行政代码关联 2020 年数值，每个省级单元的统计量在所辖公开底图格中统一显示。人口覆盖 34 个单元，七项经济和社会指标覆盖内地 31 个单元。公开数据仅收录核验后的统计数值。[原始表与摘要](scripts/province-statistics-sources.json)
+
+公开版使用城市代表格。地级行政区全域边界、地级 GDP、地级人口普查年龄结构与专业区仍缺完整联接。相应地级统计保持缺值。本地导入继续支持这些字段与可选图层。
 
 The public edition uses representative city cells. Full prefecture polygons,
-comparable GDP, census age profiles, and specialized districts
+prefecture-level GDP and age profiles, and specialized districts
 are unavailable in this release. The local-data path still
 accepts those fields and optional layers.
 
@@ -58,14 +60,14 @@ accepts those fields and optional layers.
 | `annual_temp_c` | CHELSA 陆地格均值 · CHELSA land-hex average |
 | `annual_precip_mm` | CHELSA 陆地格均值 · CHELSA land-hex average |
 | `earthquake_events` | USGS 查询框内陆地格计数，按格查询范围留空 · USGS catalog count per land hex, blank outside query coverage |
-| `province_population` | 缺可再分发且与公开范围相符的省级普查联接 · No verified reusable province census join |
-| `province_gdp` | 缺各省可再分发的同口径经济表 · No verified reusable comparable province GDP |
-| `province_science` | 缺各省可再分发的研发支出表 · No verified reusable province R&D spending table |
-| `province_culture` | 缺各省可再分发的图书馆统计表 · No verified reusable comparable province library counts |
-| `province_avg_education_years` | 缺各省可再分发的同口径教育数据 · No verified reusable comparable province schooling data |
-| `province_urbanization_rate` | 缺各省可再分发的统一分子及分母 · No verified reusable comparable province numerator and denominator |
-| `province_elderly_65_pct` | 缺可再分发的同口径省级年龄分组 · No verified reusable comparable province age groups |
-| `province_income_per_capita_cny` | 缺可再分发的同口径省级收入表 · No verified reusable comparable province income table |
+| `province_population` | 34/34，七普 A0101 与公报第二号 · Census A0101 and bulletin no. 2 |
+| `province_gdp` | 31/34，年鉴 3-9 · Yearbook table 3-9 |
+| `province_science` | 31/34，年鉴 20-7 · Yearbook table 20-7 |
+| `province_culture` | 31/34，年鉴 23-27 · Yearbook table 23-27 |
+| `province_avg_education_years` | 31/34，七普公报第六号表 2 · Census bulletin no. 6, table 2 |
+| `province_urbanization_rate` | 31/34，七普 A0101、A0101a、A0101b · Census A0101, A0101a and A0101b |
+| `province_elderly_65_pct` | 31/34，七普 A0302 · Census A0302 |
+| `province_income_per_capita_cny` | 31/34，年鉴 6-19 · Yearbook table 6-19 |
 | `vegetation_proxy` | HILDA+ 2019 植被类样点占比 · Share of valid HILDA+ 2019 samples in vegetated classes |
 
 The public atlas additionally provides `elevation` from ETOPO1. Its vegetation
@@ -83,11 +85,15 @@ python -m pip install -r scripts/requirements.txt
 python scripts/build_nationwide.py --fetch
 python scripts/build_maritime_land.py
 python scripts/build_trade.py "/path/to/MRIO2017_42+CEADS.xlsx"
+python scripts/build_province_statistics.py "/path/to/nbs-tables"
 git diff --exit-code -- atlas/
 ```
 
 Download the 2017 workbook from the [CEADs archive](https://doi.org/10.5281/zenodo.5079345).
 The trade builder checks its SHA-256 before reading the matrix.
+For provincial statistics, download the files listed in the
+[NBS source manifest](scripts/province-statistics-sources.json) using the listed
+local filenames. The builder verifies each download before extracting values.
 
 The [source manifest](scripts/nationwide-sources.json) pins URLs, file lengths,
 and SHA-256 hashes. Downloads stay in the ignored `.atlas-cache/` directory.

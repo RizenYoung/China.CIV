@@ -1,0 +1,132 @@
+[
+  {
+    "id": "nbs_census_2020",
+    "title_i18n": {
+      "zh-Hans": "第七次全国人口普查",
+      "zh-Hant-CN": "第七次全國人口普查",
+      "zh-Hant-TW": "第七次全國人口普查",
+      "en": "Seventh National Population Census"
+    },
+    "used_for_i18n": {
+      "zh-Hans": "省级人口、年龄、教育与城镇化",
+      "zh-Hant-CN": "省級人口、年齡、教育與城鎮化",
+      "zh-Hant-TW": "省級人口、年齡、教育與城鎮化",
+      "en": "Provincial population, age, education and urbanization"
+    },
+    "homepage": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/indexch.htm",
+    "files": [
+      {
+        "file": "population.xls",
+        "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0101.xls",
+        "retrieved": "2026-11-27",
+        "bytes": 39936,
+        "sha256": "0eb1fd5ddff58ca9086f2beed5eb7f3f099cfd4b588fef15dace1e62babb94e1"
+      },
+      {
+        "file": "age.xls",
+        "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0302.xls",
+        "retrieved": "2026-11-27",
+        "bytes": 36864,
+        "sha256": "d2e8f267917f2de18c7987c227579b169a602d4b7d61636de6a0a16f8aee0ea6"
+      },
+      {
+        "file": "totals.html",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901082.html",
+        "retrieved": "2026-11-27",
+        "bytes": 94426,
+        "sha256": "01a2cc91ba2e1c6930ff397105a0210ae1467766f8aea53ac5c680bd823b7e6f"
+      },
+      {
+        "file": "A0101a.xls",
+        "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0101a.xls",
+        "retrieved": "2026-11-28",
+        "bytes": 39936,
+        "sha256": "a6194a0920039db2c295fd71b83895ab528df26caee850d7c78eb76cb068b163"
+      },
+      {
+        "file": "A0101b.xls",
+        "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0101b.xls",
+        "retrieved": "2026-11-28",
+        "bytes": 39936,
+        "sha256": "b773f9496c1c20b6966754aa2ac80b2a208a8282c68d60d2c87a2baef7f23fd9"
+      },
+      {
+        "file": "census_education.html",
+        "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901086.html",
+        "retrieved": "2026-11-28",
+        "bytes": 376974,
+        "sha256": "f06ad9bd5b7bcbda62ca574c7b20b37c01642941f7847e6bf29f4b2f935cccd7"
+      }
+    ],
+    "title": "第七次全国人口普查",
+    "used_for": "省级人口、年龄、教育与城镇化",
+    "description": "省级人口、年龄、教育与城镇化",
+    "description_i18n": {
+      "zh-Hans": "省级人口、年龄、教育与城镇化",
+      "zh-Hant-CN": "省級人口、年齡、教育與城鎮化",
+      "zh-Hant-TW": "省級人口、年齡、教育與城鎮化",
+      "en": "Provincial population, age, education and urbanization"
+    },
+    "publisher": "National Bureau of Statistics of China",
+    "vintage": "2020",
+    "license": "Published numerical statistics with source attribution."
+  },
+  {
+    "id": "nbs_yearbook_2021",
+    "title_i18n": {
+      "zh-Hans": "中国统计年鉴 2021",
+      "zh-Hant-CN": "中國統計年鑑 2021",
+      "zh-Hant-TW": "中國統計年鑑 2021",
+      "en": "China Statistical Yearbook 2021"
+    },
+    "used_for_i18n": {
+      "zh-Hans": "地区生产总值、研发、图书馆和收入",
+      "zh-Hant-CN": "地區生產總值、研發、圖書館和收入",
+      "zh-Hant-TW": "地區生產總值、研發、圖書館和收入",
+      "en": "Regional product, R&D, libraries and income"
+    },
+    "homepage": "https://www.stats.gov.cn/sj/ndsj/2021/indexch.htm",
+    "files": [
+      {
+        "file": "gdp.xls",
+        "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C03-09.xls",
+        "retrieved": "2026-11-27",
+        "bytes": 36352,
+        "sha256": "9173ce6e71f738135ddfe9fd15254c0e00643999e5d48f5d024dc69ad62b8153"
+      },
+      {
+        "file": "rd.xls",
+        "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C20-07.xls",
+        "retrieved": "2026-11-27",
+        "bytes": 31232,
+        "sha256": "d0611b2b3e22394736187dff5d42b7fece0b9b7fe43b847d5382ddc0b16b3519"
+      },
+      {
+        "file": "library.xls",
+        "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C23-27.xls",
+        "retrieved": "2026-11-27",
+        "bytes": 33280,
+        "sha256": "58dff0f79351e84465909250b0bda0cc56fe7f279723381f69bfb6ad4d44a8b5"
+      },
+      {
+        "file": "nbs_income.xls",
+        "url": "https://www.stats.gov.cn/sj/ndsj/2021/html/C06-19.xls",
+        "retrieved": "2026-11-28",
+        "bytes": 29184,
+        "sha256": "42b0171bb819a5782a06097df139c97a5f29abb16b8d1d7d73daa4972f55d039"
+      }
+    ],
+    "title": "中国统计年鉴 2021",
+    "used_for": "地区生产总值、研发、图书馆和收入",
+    "description": "地区生产总值、研发、图书馆和收入",
+    "description_i18n": {
+      "zh-Hans": "地区生产总值、研发、图书馆和收入",
+      "zh-Hant-CN": "地區生產總值、研發、圖書館和收入",
+      "zh-Hant-TW": "地區生產總值、研發、圖書館和收入",
+      "en": "Regional product, R&D, libraries and income"
+    },
+    "publisher": "National Bureau of Statistics of China",
+    "vintage": "2020",
+    "license": "Published numerical statistics with source attribution."
+  }
+]

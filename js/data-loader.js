@@ -60,13 +60,37 @@ export class DataLoader {
   }
 
   async loadAtlas() {
-    const [atlas, wonders, maritime, maritimeLand, trade] = await Promise.all(['atlas', 'wonders', 'maritime', 'maritime-land', 'trade'].map(async name => {
+    const files = ['atlas', 'wonders', 'maritime', 'maritime-land', 'trade', 'province-statistics'];
+    const [atlas, wonders, maritime, maritimeLand, trade, statistics] = await Promise.all(files.map(async name => {
       const response = await fetch(`./atlas/${name}.json`);
       if (!response.ok) throw new Error(`Atlas file ${name}: HTTP ${response.status}`);
       return response.json();
     }));
+    for (const province of atlas.provinces) {
+      const row = statistics.records[province.code];
+      if (!row) continue;
+      const {food, production, science, culture, gdp, ...indicators} = row;
+      Object.assign(province, indicators, {
+        gdp: gdp ?? null,
+        gdp_year: gdp == null ? null : 2020,
+        yields: {...province.yields, food: food ?? null, production: production ?? null,
+          science: science ?? null, culture: culture ?? null, gold: gdp ?? null},
+      });
+    }
+    atlas.lenses.groups.push(statistics.group);
+    for (const lens of statistics.lenses) {
+      const byProvince = atlas.world.provinces.map(p => statistics.records[p.code]?.[lens.indicator] ?? null);
+      const observed = byProvince.filter(Number.isFinite).sort((a, b) => a - b);
+      const quantiles = [0, .1, .25, .5, .75, .9, 1].map(q => {
+        const n = q * (observed.length - 1);
+        const lo = Math.floor(n);
+        return observed[lo] + (observed[Math.ceil(n)] - observed[lo]) * (n - lo);
+      });
+      atlas.lenses.lenses.push({...lens, domain: [observed[0], observed.at(-1)],
+        color_breaks: [...new Set(quantiles)], values: atlas.world.owner.map(i => byProvince[i] ?? null)});
+    }
     this.data = { ...atlas, wonders, maritime, maritimeLand, citizens: null, districts: null, trade,
-      sources: [...atlas.sources, trade.source] };
+      sources: [...atlas.sources, trade.source, ...statistics.sources] };
     return this.data;
   }
 

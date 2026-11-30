@@ -13,9 +13,11 @@ by sector and historical earthquakes.
 
 **The public site opens on a nationwide map of China with 34 provincial-level
 units and 427 selected cities and towns.** It uses the Natural Earth China
-worldview. Search the published points for Diaoyu Dao and selected affiliated
-islands, Huangyan Dao, and Nansha Qundao. GDP, age profiles, and other missing
-measures are left blank. [Coverage and sources](DATA_SOURCES.md)
+worldview. Provincial heatmaps show 2020 population, regional product, research
+spending, libraries, schooling, urbanization, older residents, and income.
+City details use historical metro population estimates and leave missing
+prefecture statistics blank. Search the published points for Diaoyu Dao and
+selected affiliated islands, Huangyan Dao, and Nansha Qundao. [Coverage and sources](DATA_SOURCES.md)
 
 [Open the map](https://rizenyoung.github.io/China.CIV/)
 
