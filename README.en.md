@@ -21,6 +21,9 @@ selected affiliated islands, Huangyan Dao, and Nansha Qundao. [Coverage and sour
 
 [Open the map](https://rizenyoung.github.io/China.CIV/)
 
+For the original nationwide province and city boundary files, download them
+directly from Tianditu. [Download instructions](DATA_SOURCES.md#tianditu-geojson-download)
+
 ## Run locally
 
 From the repository root, run the command below and open

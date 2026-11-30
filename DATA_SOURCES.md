@@ -13,6 +13,26 @@ features, as well as the full ten-dash line and the segment east of Taiwan,
 remains unverified. The atlas has no official map approval number, and the
 ten-dash line is absent. [National map edition](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/)
 
+## 天地图 GeoJSON 下载
+
+本机版核对省、市行政区划所用的原件来自天地图「行政区划可视化」。该网页标注审图号 `GS（2024）0650号`，并注明数据仅供地图可视化使用。 [天地图官网下载页](https://cloudcenter.tianditu.gov.cn/administrativeDivision/)
+
+1. 打开下载页，在「选择地区」选「中国」。
+2. 在「下载区域」选「省」，格式选「GeoJSON」，点击「下载数据」。按页面提示登录或注册，下载 `中国_省.geojson`。
+3. 将「下载区域」改选「市」，以相同格式下载 `中国_市.geojson`。
+
+## Tianditu GeoJSON download
+
+The original province and city boundaries used to check the local edition come
+from Tianditu's Administrative Division Visualization service. That page
+displays map approval number `GS(2024)0650` and says the data is for map
+visualization only. [Official Tianditu download page](https://cloudcenter.tianditu.gov.cn/administrativeDivision/)
+
+1. Open the download page and select China (中国).
+2. Select Province (省) and GeoJSON, then click Download Data (下载数据).
+   Sign in or register when prompted and download `中国_省.geojson`.
+3. Select City (市) with the same format and download `中国_市.geojson`.
+
 ## 岛礁公告点位 · Maritime source points
 
 [点位数据](atlas/maritime.json)保留公告原印的度、分。浏览器按「度＋分÷60」转为十进制度，再用底图的球面 Albers 投影。全国图和缩略图显示钓鱼岛、黄岩岛与南沙群岛的三个代表标记。放大或搜索可查看更多公告点。黄岩岛使用 2024 年交存声明的「黄岩岛1」领海基点。南沙群岛使用 2024 年公告表第 2 行「西月北岛」作为显示锚点，并收录表中第 3 至 6 行。钓鱼岛及七个附属地名点使用国家海洋局 2012 年 9 月 15 日公布的位置。岛礁统计留空，点位叠加层不改变格网、陆地与行政区归属。 [钓鱼岛标准地名和地理坐标](https://www.diaoyudao.org.cn/node_7217571.htm) · [黄岩岛联合国中文交存文本 M.Z.N.165](https://www.un.org/Depts/los/LEGISLATIONANDTREATIES/PDFFILES/DEPOSIT/ChnMzn165StatementCH.pdf) · [南海岛礁标准名称](https://www.mca.gov.cn/n152/n165/c1662004999980002326/content.html)
