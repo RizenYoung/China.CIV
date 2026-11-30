@@ -241,7 +241,7 @@
     "license": "U.S. public domain (USGS data). https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
     "description": "USGS ComCat，1970 至 2020 年，查询记录的震级至少为 6。",
     "used_for": "顾问面板的历史地震记录",
-    "vintage": "1970?2020 UTC",
+    "vintage": "1970–2020 UTC",
     "homepage": "https://earthquake.usgs.gov/data/comcat/",
     "files": [
       {
