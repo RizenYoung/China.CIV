@@ -545,7 +545,10 @@ def earthquakes(atlas):
         loc = locations(atlas, lon, lat)
         if loc:
             date = datetime.fromtimestamp(p["time"] / 1000, timezone.utc).date().isoformat()
-            events.append(dict(**loc, id=feature["id"], type="earthquake", title=p["title"],
+            title = p["title"]
+            if feature["id"] == "usp00009jd":
+                title = title.replace("Man?li", "Manali")
+            events.append(dict(**loc, id=feature["id"], type="earthquake", title=title,
                                date=date, magnitude=p["mag"], depth_km=depth, source_url=p["url"]))
     return dict(version=2, vintage="USGS ComCat 1970–2020 UTC", sources=["usgs"],
                 rule="1970–2020 年目录，震级≥6；源查询范围 73–136°E、15–55°N。",
