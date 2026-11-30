@@ -7,8 +7,9 @@ zoom, switch map layers, search for a city, and open its details. You can compar
 historical metro population estimates, elevation, temperature, precipitation,
 vegetated land classes, and historical earthquake counts on heatmaps. Use the
 explorer to compare the mapped places in a table and scatter plot. Map layers show roads, railways, ports,
-airports, power plants, and World Heritage sites. The advisors panel lists
-historical earthquakes.
+airports, power plants, and World Heritage sites. The interregional layer shows
+how four regions supplied one another in 2017. The advisors panel lists spending
+by sector and historical earthquakes.
 
 **The public site opens on a nationwide map of China with 34 provincial-level
 units and 427 selected cities and towns.** It uses the Natural Earth China

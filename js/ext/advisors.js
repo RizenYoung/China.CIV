@@ -9,7 +9,7 @@ export class Advisors {
     const disasters = this.app.data.disasters;
     const zones = new Map((trade?.zones || []).map(zone => [zone.id, zone]));
     const flows = (trade?.flows || []).map((flow, index) => {
-      const sectorRows = flow.sectors.map(sector => `<tr><td>${sector.name}</td><td>${formatMoney(sector.value_cny_billion * 1e9)}</td></tr>`).join('');
+      const sectorRows = flow.sectors.map(sector => `<tr><td>${localized(sector)}</td><td>${formatMoney(sector.value_cny_billion * 1e9)}</td></tr>`).join('');
       const from = localized(zones.get(flow.a));
       const to = localized(zones.get(flow.b));
       return `<details ${index === 0 ? 'open' : ''}><summary>${from} → ${to} · ${formatMoney(flow.value_cny_billion * 1e9)}</summary>
@@ -20,7 +20,7 @@ export class Advisors {
     ).join('');
     panel.innerHTML = `<div class="advisor-head"><h2>${t('advisors')}</h2><button class="icon-btn" id="btn-close-advisors" aria-label="${t('panel_close')}">×</button></div>
       <nav class="advisor-tabs"><button data-advisor="trade" class="active">${t('advisor_trade')}</button><button data-advisor="disasters">${t('advisor_disasters')}</button></nav>
-      <section data-advisor-view="trade"><p>${t('trade_flows')} · ${trade?.flows?.length || 0} → ${t('trade_sectors')}</p>${flows || `<p>${t('no_data')}</p>`}</section>
+      <section data-advisor-view="trade"><p>${t('trade_flows')} · ${trade?.flows?.length || 0} → ${t('trade_sectors')}</p>${trade?.source ? `<p>${localized(trade, 'rule')} ${localized(trade, 'path_note')}</p>` : ''}${flows || `<p>${t('no_data')}</p>`}</section>
       <section data-advisor-view="disasters" hidden><p>${t('disaster_records')} · ${t('disaster_count', { count: disasters?.events?.length || 0 })}</p><div class="advisor-table"><table><thead><tr><th>${t('date')}</th><th>${t('event')}</th><th>${t('magnitude')}</th><th>${t('province')}</th></tr></thead><tbody>${events}</tbody></table></div></section>`;
     panel.querySelector('#btn-close-advisors').onclick = () => this.app.tool(null);
     const a=this.app;

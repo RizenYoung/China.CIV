@@ -2,3 +2,4 @@ numpy==2.5.5
 shapely==2.2.0
 scipy==1.18.1
 rasterio==1.5.2
+opencc-python-reimplemented==0.1.7

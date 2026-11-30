@@ -33,10 +33,12 @@ Zooming in reveals the physical land outline for Huangwei Yu. It uses the single
 - **U.S. Geological Survey and contributing ComCat networks**, historical seismic catalog, with U.S. public-domain USGS content. The atlas includes magnitude 6+ earthquakes dated 1970–2020 in the catalog request extent and covered by the atlas outline. Individual source records are linked. [USGS catalog](https://earthquake.usgs.gov/data/comcat/) · [USGS copyright terms](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)
 - **Dirk Nikolaus Karger and co-authors**, CHELSA v2.1 1981–2010 normals (BIO1 and BIO12), CC0 1.0. Valid 30 arc-second pixels are sampled every 3 km across the public atlas hex, then averaged. Province previews average observed land hexes at equal weight. The original map has different cells and coverage. [EnviDat DOI](https://doi.org/10.16904/envidat.228) · [License metadata](https://api.datacite.org/dois/10.16904/envidat.228)
 
-公开版使用城市代表格。地级行政区全域边界、同口径 GDP、人口普查年龄结构、专业区与贸易流暂无可发布的完整联接。对应统计保持缺值。本地导入继续支持这些字段与可选图层。
+- **Zheng et al. / CEADs**, China provincial multiregional input-output database, CC BY 4.0. This atlas aggregates the 2017 workbook's domestic intermediate-use matrix into 12 directed flows between four regions. The workbook covers 31 provincial-level units and 42 sectors. Arrows represent modelled spending in current CNY, with services included and imports, final demand and within-region transactions excluded. [Dataset](https://doi.org/10.5281/zenodo.5079345) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+公开版使用城市代表格。地级行政区全域边界、同口径 GDP、人口普查年龄结构与专业区暂无可发布的完整联接。对应统计保持缺值。本地导入继续支持这些字段与可选图层。
 
 The public edition uses representative city cells. Full prefecture polygons,
-comparable GDP, census age profiles, specialized districts, and trade flows
+comparable GDP, census age profiles, and specialized districts
 are unavailable in this release. The local-data path still
 accepts those fields and optional layers.
 
@@ -80,8 +82,12 @@ only a static HTTP server.
 python -m pip install -r scripts/requirements.txt
 python scripts/build_nationwide.py --fetch
 python scripts/build_maritime_land.py
+python scripts/build_trade.py "/path/to/MRIO2017_42+CEADS.xlsx"
 git diff --exit-code -- atlas/
 ```
+
+Download the 2017 workbook from the [CEADs archive](https://doi.org/10.5281/zenodo.5079345).
+The trade builder checks its SHA-256 before reading the matrix.
 
 The [source manifest](scripts/nationwide-sources.json) pins URLs, file lengths,
 and SHA-256 hashes. Downloads stay in the ignored `.atlas-cache/` directory.
